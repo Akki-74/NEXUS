@@ -1,0 +1,194 @@
+Linux version 5.15.40-nexus-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:05:57 IST 2026
+Command line: console=ttyS0 nokaslr rdinit=/init panic=1
+x86/fpu: x87 FPU will use FXSAVE
+signal: max sigframe size: 1040
+BIOS-provided physical RAM map:
+BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved
+BIOS-e820: [mem 0x0000000000100000-0x000000007ffdffff] usable
+BIOS-e820: [mem 0x000000007ffe0000-0x000000007fffffff] reserved
+BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
+NX (Execute Disable) protection: active
+SMBIOS 2.8 present.
+DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+tsc: Fast TSC calibration using PIT
+tsc: Detected 3001.476 MHz processor
+last_pfn = 0x7ffe0 max_arch_pfn = 0x400000000
+x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+found SMP MP-table at [mem 0x000f5ba0-0x000f5baf]
+RAMDISK: [mem 0x7fe1d000-0x7ffdffff]
+ACPI: Early table checksum verification disabled
+ACPI: RSDP 0x00000000000F59E0 000014 (v00 BOCHS )
+ACPI: RSDT 0x000000007FFE18FE 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: FACP 0x000000007FFE17B2 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: DSDT 0x000000007FFE0040 001772 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: FACS 0x000000007FFE0000 000040
+ACPI: APIC 0x000000007FFE1826 000078 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: HPET 0x000000007FFE189E 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: WAET 0x000000007FFE18D6 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: Reserving FACP table memory at [mem 0x7ffe17b2-0x7ffe1825]
+ACPI: Reserving DSDT table memory at [mem 0x7ffe0040-0x7ffe17b1]
+ACPI: Reserving FACS table memory at [mem 0x7ffe0000-0x7ffe003f]
+ACPI: Reserving APIC table memory at [mem 0x7ffe1826-0x7ffe189d]
+ACPI: Reserving HPET table memory at [mem 0x7ffe189e-0x7ffe18d5]
+ACPI: Reserving WAET table memory at [mem 0x7ffe18d6-0x7ffe18fd]
+Zone ranges:
+  DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+  DMA32    [mem 0x0000000001000000-0x000000007ffdffff]
+  Normal   empty
+Movable zone start for each node
+Early memory node ranges
+  node   0: [mem 0x0000000000001000-0x000000000009efff]
+  node   0: [mem 0x0000000000100000-0x000000007ffdffff]
+Initmem setup node 0 [mem 0x0000000000001000-0x000000007ffdffff]
+On node 0, zone DMA: 1 pages in unavailable ranges
+On node 0, zone DMA: 97 pages in unavailable ranges
+On node 0, zone DMA32: 32 pages in unavailable ranges
+kasan: KernelAddressSanitizer initialized
+ACPI: PM-Timer IO Port: 0x608
+ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+IOAPIC[0]: apic_id 0, version 32, address 0xfec00000, GSI 0-23
+ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+ACPI: Using ACPI (MADT) for SMP configuration information
+ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[mem 0x80000000-0xfffbffff] available for PCI devices
+clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+Built 1 zonelists, mobility grouping on.  Total pages: 515808
+Kernel command line: console=ttyS0 nokaslr rdinit=/init panic=1
+Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+mem auto-init: stack:off, heap alloc:off, heap free:off
+Memory: 1748392K/2096632K available (18439K kernel code, 3297K rwdata, 2824K rodata, 1276K init, 2544K bss, 347984K reserved, 0K cma-reserved)
+**********************************************************
+**   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **
+**                                                      **
+** This system shows unhashed kernel memory addresses   **
+** via the console, logs, and other interfaces. This    **
+** might reduce the security of your system.            **
+**                                                      **
+** If you see this message and you are not debugging    **
+** the kernel, report this immediately to your system   **
+** administrator!                                       **
+**                                                      **
+**   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **
+**********************************************************
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+ftrace: allocating 19738 entries in 78 pages
+ftrace: allocated 78 pages with 4 groups
+NR_IRQS: 4352, nr_irqs: 48, preallocated irqs: 16
+random: get_random_bytes called from start_kernel+0x1cb/0x33d with crng_init=0
+Console: colour VGA+ 80x25
+printk: console [ttyS0] enabled
+ACPI: Core revision 20210730
+clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+APIC: Switch to symmetric I/O mode setup
+..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2b43b7a5d77, max_idle_ns: 440795210108 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 6002.95 BogoMIPS (lpj=12005904)
+pid_max: default: 32768 minimum: 301
+Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+process: using AMD E400 aware idle routine
+Last level iTLB entries: 4KB 512, 2MB 255, 4MB 127
+Last level dTLB entries: 4KB 512, 2MB 255, 4MB 127, 1GB 0
+CPU: AMD QEMU Virtual CPU version 2.5+ (family: 0xf, model: 0x6b, stepping: 0x1)
+Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+Spectre V2 : Mitigation: Retpolines
+Spectre V2 : Spectre v2 / SpectreRSB mitigation: Filling RSB on context switch
+Performance Events: PMU not available due to virtualization, using software events only.
+APIC calibration not consistent with PM-Timer: 101ms instead of 100ms
+APIC delta adjusted to PM-Timer: 6250009 (6349289)
+devtmpfs: initialized
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+futex hash table entries: 256 (order: 0, 6144 bytes, linear)
+NET: Registered PF_NETLINK/PF_ROUTE protocol family
+thermal_sys: Registered thermal governor 'step_wise'
+thermal_sys: Registered thermal governor 'user_space'
+cpuidle: using governor ladder
+ACPI: Added _OSI(Module Device)
+ACPI: Added _OSI(Processor Device)
+ACPI: Added _OSI(3.0 _SCP Extensions)
+ACPI: Added _OSI(Processor Aggregator Device)
+ACPI: Added _OSI(Linux-Dell-Video)
+ACPI: Added _OSI(Linux-Lenovo-NV-HDMI-Audio)
+ACPI: Added _OSI(Linux-HPI-Hybrid-Graphics)
+ACPI Error: AE_BAD_PARAMETER, During Region initialization (20210730/tbxfload-52)
+ACPI: Unable to load the System Description Tables
+ACPI Error: Could not remove SCI handler (20210730/evmisc-251)
+clocksource: Switched to clocksource tsc-early
+pnp: PnP ACPI: disabled
+clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+NET: Registered PF_INET protocol family
+IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+TCP bind hash table entries: 16384 (order: 5, 131072 bytes, linear)
+TCP: Hash tables configured (established 16384 bind 16384)
+UDP hash table entries: 1024 (order: 3, 32768 bytes, linear)
+UDP-Lite hash table entries: 1024 (order: 3, 32768 bytes, linear)
+platform rtc_cmos: registered platform RTC device (no PNP device found)
+Unpacking initramfs...
+Freeing initrd memory: 1804K
+workingset: timestamp_bits=62 max_order=19 bucket_order=0
+9p: Installing v9fs 9p2000 file system support
+io scheduler mq-deadline registered
+io scheduler kyber registered
+Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+i8042: PNP: No PS/2 controller found.
+i8042: Probing ports directly.
+serio: i8042 KBD port at 0x60,0x64 irq 1
+serio: i8042 AUX port at 0x60,0x64 irq 12
+NET: Registered PF_INET6 protocol family
+input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input0
+Segment Routing with IPv6
+In-situ OAM (IOAM) with IPv6
+sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+9pnet: Installing 9P2000 support
+sched_clock: Marking stable (2821424977, 1761534553)->(5002155966, -419196436)
+Freeing unused kernel image (initmem) memory: 1276K
+Write protecting the kernel read-only data: 24576k
+Freeing unused kernel image (text/rodata gap) memory: 2040K
+Freeing unused kernel image (rodata/data gap) memory: 1272K
+Run /init as init process
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2b43b7a5d77, max_idle_ns: 440795210108 ns
+clocksource: Switched to clocksource tsc
+==============================================
+  NEXUS Kernel Research Environment
+  Linux 5.15.40 - CVE-2022-32250
+==============================================
+
+/bin/sh: can't access tty; job control turned off
+/ # [6n/bin/sh /nexus-bench-random: fast init done
+guest 500 20 kasan
+=== NEXUS_BENCH_GUEST_START variant=kasan rounds=500 warmup=20 ===
+5.15.40-nexus-kasan
+input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
+clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
+clocksource:                       'hpet' wd_nsec: 667935430 wd_now: 16767acb wd_last: 127b4a84 mask: ffffffff
+clocksource:                       'tsc' cs_nsec: 667137971 cs_now: 484ae2558 cs_last: 40d53f775 mask: ffffffffffffffff
+clocksource:                       'tsc' is current clocksource.
+tsc: Marking TSC unstable due to clocksource watchdog
+TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
+sched_clock: Marking unstable (3940352770, 1761534553)<-(6121091314, -419196436)
+clocksource: Not enough CPUs to check clocksource 'tsc'.
+clocksource: Switched to clocksource hpet
+=== NEXUS Netfilter Table Create/Delete Benchmark ===
+[*] Requested cycles: 500 (1000 ops), warmup cycles: 20
+
+--- Results (Table Create/Delete Only) ---
+Requested cycles:              500 (1000 ops)
+Completed cycles:              500 (1000 ops)
+Total elapsed time:            0.384608 seconds
+Mean cycle latency (new+del):  769.22 us
+Mean op latency (per batch):   384.61 us
+Throughput:                    2600.05 ops/sec
+NEXUS_BENCH_PASS netfilter_table_create_delete 500 500 1000 1000 0.384608 769.22 384.61 2600.05
+=== NEXUS_BENCH_GUEST_END variant=kasan rc=0 ===
+reboot: Restarting system
+reboot: machine restart

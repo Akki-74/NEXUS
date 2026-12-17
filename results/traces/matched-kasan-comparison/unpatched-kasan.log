@@ -1,0 +1,860 @@
+Linux version 5.15.40-nexus-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:05:57 IST 2026
+Command line: console=ttyS0 nokaslr rdinit=/init panic=1
+x86/fpu: x87 FPU will use FXSAVE
+signal: max sigframe size: 1040
+BIOS-provided physical RAM map:
+BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved
+BIOS-e820: [mem 0x0000000000100000-0x000000007ffdffff] usable
+BIOS-e820: [mem 0x000000007ffe0000-0x000000007fffffff] reserved
+BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
+NX (Execute Disable) protection: active
+SMBIOS 2.8 present.
+DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+tsc: Fast TSC calibration using PIT
+tsc: Detected 3019.314 MHz processor
+last_pfn = 0x7ffe0 max_arch_pfn = 0x400000000
+x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+found SMP MP-table at [mem 0x000f5ba0-0x000f5baf]
+RAMDISK: [mem 0x7fe78000-0x7ffdffff]
+ACPI: Early table checksum verification disabled
+ACPI: RSDP 0x00000000000F59E0 000014 (v00 BOCHS )
+ACPI: RSDT 0x000000007FFE18FE 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: FACP 0x000000007FFE17B2 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: DSDT 0x000000007FFE0040 001772 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: FACS 0x000000007FFE0000 000040
+ACPI: APIC 0x000000007FFE1826 000078 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: HPET 0x000000007FFE189E 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: WAET 0x000000007FFE18D6 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: Reserving FACP table memory at [mem 0x7ffe17b2-0x7ffe1825]
+ACPI: Reserving DSDT table memory at [mem 0x7ffe0040-0x7ffe17b1]
+ACPI: Reserving FACS table memory at [mem 0x7ffe0000-0x7ffe003f]
+ACPI: Reserving APIC table memory at [mem 0x7ffe1826-0x7ffe189d]
+ACPI: Reserving HPET table memory at [mem 0x7ffe189e-0x7ffe18d5]
+ACPI: Reserving WAET table memory at [mem 0x7ffe18d6-0x7ffe18fd]
+Zone ranges:
+  DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+  DMA32    [mem 0x0000000001000000-0x000000007ffdffff]
+  Normal   empty
+Movable zone start for each node
+Early memory node ranges
+  node   0: [mem 0x0000000000001000-0x000000000009efff]
+  node   0: [mem 0x0000000000100000-0x000000007ffdffff]
+Initmem setup node 0 [mem 0x0000000000001000-0x000000007ffdffff]
+On node 0, zone DMA: 1 pages in unavailable ranges
+On node 0, zone DMA: 97 pages in unavailable ranges
+On node 0, zone DMA32: 32 pages in unavailable ranges
+kasan: KernelAddressSanitizer initialized
+ACPI: PM-Timer IO Port: 0x608
+ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+IOAPIC[0]: apic_id 0, version 32, address 0xfec00000, GSI 0-23
+ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+ACPI: Using ACPI (MADT) for SMP configuration information
+ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[mem 0x80000000-0xfffbffff] available for PCI devices
+clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+Built 1 zonelists, mobility grouping on.  Total pages: 515808
+Kernel command line: console=ttyS0 nokaslr rdinit=/init panic=1
+Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+mem auto-init: stack:off, heap alloc:off, heap free:off
+Memory: 1748756K/2096632K available (18439K kernel code, 3297K rwdata, 2824K rodata, 1276K init, 2544K bss, 347620K reserved, 0K cma-reserved)
+**********************************************************
+**   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **
+**                                                      **
+** This system shows unhashed kernel memory addresses   **
+** via the console, logs, and other interfaces. This    **
+** might reduce the security of your system.            **
+**                                                      **
+** If you see this message and you are not debugging    **
+** the kernel, report this immediately to your system   **
+** administrator!                                       **
+**                                                      **
+**   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **
+**********************************************************
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+ftrace: allocating 19738 entries in 78 pages
+ftrace: allocated 78 pages with 4 groups
+NR_IRQS: 4352, nr_irqs: 48, preallocated irqs: 16
+random: get_random_bytes called from start_kernel+0x1cb/0x33d with crng_init=0
+Console: colour VGA+ 80x25
+printk: console [ttyS0] enabled
+ACPI: Core revision 20210730
+clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+APIC: Switch to symmetric I/O mode setup
+..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2b858a84864, max_idle_ns: 440795285637 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 6038.62 BogoMIPS (lpj=12077256)
+pid_max: default: 32768 minimum: 301
+Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+process: using AMD E400 aware idle routine
+Last level iTLB entries: 4KB 512, 2MB 255, 4MB 127
+Last level dTLB entries: 4KB 512, 2MB 255, 4MB 127, 1GB 0
+CPU: AMD QEMU Virtual CPU version 2.5+ (family: 0xf, model: 0x6b, stepping: 0x1)
+Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+Spectre V2 : Mitigation: Retpolines
+Spectre V2 : Spectre v2 / SpectreRSB mitigation: Filling RSB on context switch
+Performance Events: PMU not available due to virtualization, using software events only.
+devtmpfs: initialized
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+futex hash table entries: 256 (order: 0, 6144 bytes, linear)
+NET: Registered PF_NETLINK/PF_ROUTE protocol family
+thermal_sys: Registered thermal governor 'step_wise'
+thermal_sys: Registered thermal governor 'user_space'
+cpuidle: using governor ladder
+ACPI: Added _OSI(Module Device)
+ACPI: Added _OSI(Processor Device)
+ACPI: Added _OSI(3.0 _SCP Extensions)
+ACPI: Added _OSI(Processor Aggregator Device)
+ACPI: Added _OSI(Linux-Dell-Video)
+ACPI: Added _OSI(Linux-Lenovo-NV-HDMI-Audio)
+ACPI: Added _OSI(Linux-HPI-Hybrid-Graphics)
+ACPI Error: AE_BAD_PARAMETER, During Region initialization (20210730/tbxfload-52)
+ACPI: Unable to load the System Description Tables
+ACPI Error: Could not remove SCI handler (20210730/evmisc-251)
+clocksource: Switched to clocksource tsc-early
+pnp: PnP ACPI: disabled
+clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+NET: Registered PF_INET protocol family
+IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+TCP bind hash table entries: 16384 (order: 5, 131072 bytes, linear)
+TCP: Hash tables configured (established 16384 bind 16384)
+UDP hash table entries: 1024 (order: 3, 32768 bytes, linear)
+UDP-Lite hash table entries: 1024 (order: 3, 32768 bytes, linear)
+platform rtc_cmos: registered platform RTC device (no PNP device found)
+Unpacking initramfs...
+Freeing initrd memory: 1440K
+workingset: timestamp_bits=62 max_order=19 bucket_order=0
+9p: Installing v9fs 9p2000 file system support
+io scheduler mq-deadline registered
+io scheduler kyber registered
+Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+i8042: PNP: No PS/2 controller found.
+i8042: Probing ports directly.
+serio: i8042 KBD port at 0x60,0x64 irq 1
+serio: i8042 AUX port at 0x60,0x64 irq 12
+NET: Registered PF_INET6 protocol family
+input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input0
+Segment Routing with IPv6
+In-situ OAM (IOAM) with IPv6
+sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+9pnet: Installing 9P2000 support
+sched_clock: Marking stable (2767204319, 1879358546)->(5080236711, -433673846)
+Freeing unused kernel image (initmem) memory: 1276K
+tsc: Refined TSC clocksource calibration: 3001.589 MHz
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2b442296394, max_idle_ns: 440795353799 ns
+clocksource: Switched to clocksource tsc
+Write protecting the kernel read-only data: 24576k
+Freeing unused kernel image (text/rodata gap) memory: 2040K
+Freeing unused kernel image (rodata/data gap) memory: 1272K
+Run /init as init process
+==============================================
+  NEXUS Kernel Research Environment
+  Linux 5.15.40 - CVE-2022-32250
+==============================================
+
+/bin/sh: can't access tty; job control turned off
+/ # [6n/bin/sh /nexus-krandom: fast init done
+asan-compare unpatched-kasan
+=== NEXUS_COMPARE_START unpatched-kasan ===
+Linux (none) 5.15.40-nexus-kasan #1 Thu Dec 17 04:05:57 IST 2026 x86_64 GNU/Linux
+Linux version 5.15.40-nexus-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:05:57 IST 2026
+=== CVE-2022-32250 :: nf_tables set-expression UAF trigger ===
+    target: bzImage-kasan (Linux 5.15.40)
+
+input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
+[+] unshared into fresh user+net namespace
+[*] uid=0 euid=0 gid=0
+[*] uid_map                         0          0          1
+[*] gid_map                         0          0          1
+[*] netns                  net:[4026531976]
+[*] userns                 user:[4026531975]
+
+[+] NEWTABLE nexus                                 -> OK
+[+] NEWSET s_target (map)                          -> OK
+[+] NEWSET s_holder                                -> OK
+
+[*] target set is a map (NFT_SET_MAP) so that the next bind
+    walks set->bindings and touches the freed nft_expr.
+
+--- round 1/8 ---
+[!] NEWSETELEM +lookup (elem variant)              -> -95 (Operation not supported)
+    [ok] elem variant: -EOPNOTSUPP -> dangling binding left behind
+netlink: 'trigger': attribute type 16 has an invalid length.
+[+] NEWSET +lookup (set variant)                   -> OK
+    [?] set variant: succeeded - kernel may already be patched
+
+--- round 2/8 ---
+==================================================================
+BUG: KASAN: use-after-free in nf_tables_bind_set+0x69f/0x960
+Read of size 4 at addr ffff888005f5f870 by task trigger/30
+
+CPU: 0 PID: 30 Comm: trigger Not tainted 5.15.40-nexus-kasan #1
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+Call Trace:
+ <TASK>
+ print_address_description.constprop.0+0x21/0x180
+ ? nf_tables_bind_set+0x69f/0x960
+ kasan_report.cold+0x7e/0x119
+ ? nf_tables_bind_set+0x69f/0x960
+ nf_tables_bind_set+0x69f/0x960
+ ? nf_jiffies64_to_msecs+0x10/0x10
+ ? nla_strcmp+0x1c/0xf0
+ ? nft_set_lookup_global+0x86/0x330
+ nft_lookup_init+0x454/0x610
+ nft_expr_init+0x11e/0x260
+ ? nft_delchain+0x310/0x310
+ ? deref_stack_reg+0xcf/0x170
+ ? nla_get_range_signed+0x350/0x350
+ ? unwind_next_frame+0x1196/0x1ad0
+ ? arch_stack_walk+0x64/0xf0
+ ? deref_stack_reg+0xcf/0x170
+ nft_set_elem_expr_alloc+0x1b/0x1e0
+ nft_add_set_elem+0x3bb/0x2c50
+ ? __unwind_start+0x3ee/0x7d0
+ ? __kernel_text_address+0x56/0xa0
+ ? nf_tables_delsetelem+0x8b0/0x8b0
+ ? arch_stack_walk+0x9e/0xf0
+ ? stack_trace_snprint+0xd0/0xd0
+ ? __kasan_slab_alloc+0x60/0x80
+ ? kmem_cache_alloc+0xe3/0x230
+ ? skb_clone+0x102/0x300
+ ? nfnetlink_rcv_batch+0x17f/0x1920
+ ? nfnetlink_rcv+0x2c1/0x340
+ ? netlink_unicast+0x6a4/0x9d0
+ ? netlink_sendmsg+0x742/0xbe0
+ ? __sys_sendto+0x2ac/0x2f0
+ ? __x64_sys_sendto+0xdc/0x1b0
+ ? do_syscall_64+0x43/0x90
+ ? entry_SYSCALL_64_after_hwframe+0x44/0xae
+ ? stack_trace_save+0x90/0xc0
+ ? stack_trace_snprint+0xd0/0xd0
+ ? nla_strcmp+0x1c/0xf0
+ ? nla_strcmp+0x1c/0xf0
+ ? nft_set_lookup_global+0x86/0x330
+ nf_tables_newsetelem+0x541/0x9c0
+ ? nft_add_set_elem+0x2c50/0x2c50
+ ? mutex_lock+0xd0/0xd0
+ nfnetlink_rcv_batch+0xed9/0x1920
+ ? nfnetlink_net_init+0x180/0x180
+ ? arch_stack_walk+0x64/0xf0
+ ? deref_stack_reg+0xcf/0x170
+ ? memset+0x20/0x40
+ ? __nla_validate_parse+0xaf/0x22c0
+ ? nla_get_range_signed+0x350/0x350
+ ? stack_trace_save+0x90/0xc0
+ ? bucket_table_alloc.isra.0+0x3d0/0x3d0
+ ? __netlink_lookup+0x242/0x3b0
+ nfnetlink_rcv+0x2c1/0x340
+ ? nfnetlink_rcv_batch+0x1920/0x1920
+ netlink_unicast+0x6a4/0x9d0
+ ? netlink_detachskb+0x60/0x60
+ ? __alloc_skb+0x113/0x2b0
+ netlink_sendmsg+0x742/0xbe0
+ ? netlink_broadcast_filtered+0xc30/0xc30
+ ? __fget_light+0x56/0x520
+ __sys_sendto+0x2ac/0x2f0
+ ? __x64_sys_getpeername+0xb0/0xb0
+ ? __rseq_handle_notify_resume+0x5c0/0x980
+ ? vfs_write+0x2c9/0x7a0
+ ? ksys_write+0xed/0x1c0
+ ? __x64_sys_read+0xb0/0xb0
+ __x64_sys_sendto+0xdc/0x1b0
+ ? exit_to_user_mode_prepare+0x2e/0x130
+ ? syscall_exit_to_user_mode+0x1c/0x50
+ do_syscall_64+0x43/0x90
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x44d77a
+Code: d8 64 89 02 48 c7 c0 ff ff ff ff eb b9 0f 1f 00 f3 0f 1e fa 41 89 ca 64 8b 04 25 18 00 00 00 85 c0 75 15 b8 2c 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 7e c3 0f 1f 44 00 00 41 54 48 83 ec 30 44 89
+RSP: 002b:00007ffe5788b9e8 EFLAGS: 00000246 ORIG_RAX: 000000000000002c
+RAX: ffffffffffffffda RBX: 00007ffe5788ba50 RCX: 000000000044d77a
+RDX: 00000000000000a0 RSI: 00007ffe5788ba50 RDI: 0000000000000003
+RBP: 0000000000000003 R08: 00007ffe5788b9fc R09: 000000000000000c
+R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffe5788b9fc
+R13: 0000000000000000 R14: 000000000049c0d8 R15: 0000000000000001
+ </TASK>
+
+Allocated by task 30:
+ kasan_save_stack+0x1b/0x40
+ __kasan_kmalloc+0x7b/0x90
+ nft_expr_init+0xb6/0x260
+ nft_set_elem_expr_alloc+0x1b/0x1e0
+ nft_add_set_elem+0x3bb/0x2c50
+ nf_tables_newsetelem+0x541/0x9c0
+ nfnetlink_rcv_batch+0xed9/0x1920
+ nfnetlink_rcv+0x2c1/0x340
+ netlink_unicast+0x6a4/0x9d0
+ netlink_sendmsg+0x742/0xbe0
+ __sys_sendto+0x2ac/0x2f0
+ __x64_sys_sendto+0xdc/0x1b0
+ do_syscall_64+0x43/0x90
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+
+Freed by task 30:
+ kasan_save_stack+0x1b/0x40
+ kasan_set_track+0x1b/0x20
+ kasan_set_free_info+0x20/0x30
+ __kasan_slab_free+0xec/0x120
+ kfree+0xb7/0x270
+ nft_set_elem_expr_alloc+0x180/0x1e0
+ nft_add_set_elem+0x3bb/0x2c50
+ nf_tables_newsetelem+0x541/0x9c0
+ nfnetlink_rcv_batch+0xed9/0x1920
+ nfnetlink_rcv+0x2c1/0x340
+ netlink_unicast+0x6a4/0x9d0
+ netlink_sendmsg+0x742/0xbe0
+ __sys_sendto+0x2ac/0x2f0
+ __x64_sys_sendto+0xdc/0x1b0
+ do_syscall_64+0x43/0x90
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+
+The buggy address belongs to the object at ffff888005f5f840
+ which belongs to the cache kmalloc-64 of size 64
+The buggy address is located 48 bytes inside of
+ 64-byte region [ffff888005f5f840, ffff888005f5f880)
+The buggy address belongs to the page:
+page:ffffea000017d7c0 refcount:1 mapcount:0 mapping:0000000000000000 index:0xffff888005f5fc40 pfn:0x5f5f
+flags: 0x4000000000000200(slab|zone=1)
+raw: 4000000000000200 ffff888003440a48 ffff888003440a48 ffff888003442cc0
+raw: ffff888005f5fc40 0000000000080006 00000001ffffffff 0000000000000000
+page dumped because: kasan: bad access detected
+
+Memory state around the buggy address:
+ ffff888005f5f700: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff888005f5f780: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+>ffff888005f5f800: fc fc fc fc fc fc fc fc fa fb fb fb fb fb fb fb
+                                                             ^
+ ffff888005f5f880: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff888005f5f900: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+==================================================================
+Disabling lock debugging due to kernel taint
+[!] NEWSETELEM +lookup (elem variant)              -> -95 (Operation not supported)
+    [ok] elem variant: -EOPNOTSUPP -> dangling binding left behind
+netlink: 'trigger': attribute type 16 has an invalid length.
+[!] NEWSET +lookup (set variant)                   -> -17 (File exists)
+    [?] set variant: unexpected -17 (File exists)
+
+--- round 3/8 ---
+[!] NEWSETELEM +lookup (elem variant)              -> -95 (Operation not supported)
+    [ok] elem variant: -EOPNOTSUPP -> dangling binding left behind
+netlink: 'trigger': attribute type 16 has an invalid length.
+[!] NEWSET +lookup (set variant)                   -> -17 (File exists)
+    [?] set variant: unexpected -17 (File exists)
+
+--- round 4/8 ---
+[!] NEWSETELEM +lookup (elem variant)              -> -95 (Operation not supported)
+    [ok] elem variant: -EOPNOTSUPP -> dangling binding left behind
+netlink: 'trigger': attribute type 16 has an invalid length.
+[!] NEWSET +lookup (set variant)                   -> -17 (File exists)
+    [?] set variant: unexpected -17 (File exists)
+
+--- round 5/8 ---
+[!] NEWSETELEM +lookup (elem variant)              -> -95 (Operation not supported)clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
+clocksource:                       'hpet' wd_nsec: 2714063240 wd_now: 233d18fe wd_last: 130fc40a mask: ffffffff
+clocksource:                       'tsc' cs_nsec: 2716712517 cs_now: 62d908cad cs_last: 447857457 mask: ffffffffffffffff
+clocksource:                       'tsc' is current clocksource.
+tsc: Marking TSC unstable due to clocksource watchdog
+
+TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
+sched_clock: Marking unstable (6086123947, 1879358546)<-(8399557459, -433673846)
+    [ok] elem variant: -EOPNOTSUPP -> dangling binding left behind
+netlink: 'trigger': attribute type 16 has an invalid length.
+[!] NEWSET +lookup (set variant)                   -> -17 (File exists)
+clocksource: Not enough CPUs to check clocksource 'tsc'.
+clocksource: Switched to clocksource hpet
+    [?] set variant: unexpected -17 (File exists)
+
+--- round 6/8 ---
+[!] NEWSETELEM +lookup (elem variant)              -> -95 (Operation not supported)
+    [ok] elem variant: -EOPNOTSUPP -> dangling binding left behind
+netlink: 'trigger': attribute type 16 has an invalid length.
+[!] NEWSET +lookup (set variant)                   -> -17 (File exists)
+    [?] set variant: unexpected -17 (File exists)
+
+--- round 7/8 ---
+[!] NEWSETELEM +lookup (elem variant)              -> -95 (Operation not supported)
+    [ok] elem variant: -EOPNOTSUPP -> dangling binding left behind
+netlink: 'trigger': attribute type 16 has an invalid length.
+[!] NEWSET +lookup (set variant)                   -> -17 (File exists)
+    [?] set variant: unexpected -17 (File exists)
+
+--- round 8/8 ---
+[!] NEWSETELEM +lookup (elem variant)              -> -95 (Operation not supported)
+    [ok] elem variant: -EOPNOTSUPP -> dangling binding left behind
+netlink: 'trigger': attribute type 16 has an invalid length.
+[!] NEWSET +lookup (set variant)                   -> -17 (File exists)
+    [?] set variant: unexpected -17 (File exists)
+
+[*] tearing down: DELTABLE walks the poisoned binding list
+------------[ cut here ]------------
+WARNING: CPU: 0 PID: 16 at net/netfilter/nf_tables_api.c:4497 nft_set_destroy+0x316/0x400
+CPU: 0 PID: 16 Comm: kworker/0:1 Tainted: G    B             5.15.40-nexus-kasan #1
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+Workqueue: events nf_tables_trans_destroy_work
+RIP: 0010:nft_set_destroy+0x316/0x400
+Code: 03 80 3c 02 00 0f 85 fc 00 00 00 48 8b 7d 30 e8 00 93 77 ff 48 89 ef 48 83 c4 20 5b 5d 41 5c 41 5d 41 5e 41 5f e9 ba bc 6c ff <0f> 0b 48 83 c4 20 5b 5d 41 5c 41 5d 41 5e 41 5f c3 48 8b 7c 24 10
+RSP: 0018:ffff888003e7fcc8 EFLAGS: 00000202
+RAX: 0000000000000008 RBX: ffff888003e7fd58 RCX: ffffffff81108640
+RDX: 0000000000000000 RSI: ffff888005f2d400 RDI: ffff888005f2d464
+RBP: ffff888005f2d400 R08: 0000000000000000 R09: ffffffff82b2970b
+R10: fffffbfff05652e1 R11: 0000000000000001 R12: dead000000000122
+R13: dead000000000100 R14: ffff888005f69720 R15: dffffc0000000000
+FS:  0000000000000000(0000) GS:ffffffff82871000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007ffe578899d8 CR3: 0000000005f10000 CR4: 00000000000006f0
+Call Trace:
+ <TASK>
+ ? process_one_work+0x720/0x1370
+ nf_tables_trans_destroy_work+0x5bb/0x780
+ ? nf_tables_destroy_set+0xa0/0xa0
+ ? read_word_at_a_time+0xe/0x20
+ ? strscpy+0xa0/0x2a0
+ process_one_work+0x755/0x1370
+ worker_thread+0x4ba/0x1100
+ ? process_one_work+0x1370/0x1370
+ kthread+0x2fd/0x3c0
+ ? set_kthread_struct+0x100/0x100
+ ret_from_fork+0x22/0x30
+ </TASK>
+---[ end trace 2f43b66f8d5be987 ]---
+[+] DELTABLE nexus                                 -> OK
+
+[*] 8/16 attempts returned -EOPNOTSUPP (expected)
+
+[*] checking dmesg for a KASAN report...
+raw: 4000000000000200 ffff888003440a48 ffff888003440a48 ffff888003442cc0
+raw: ffff888005f5fc40 0000000000080006 00000001ffffffff 0000000000000000
+page dumped because: kasan: bad access detected
+
+Memory state around the buggy address:
+ ffff888005f5f700: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff888005f5f780: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+>ffff888005f5f800: fc fc fc fc fc fc fc fc fa fb fb fb fb fb fb fb
+                                                             ^
+ ffff888005f5f880: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff888005f5f900: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+==================================================================
+Disabling lock debugging due to kernel taint
+netlink: 'trigger': attribute type 16 has an invalid length.
+netlink: 'trigger': attribute type 16 has an invalid length.
+netlink: 'trigger': attribute type 16 has an invalid length.
+clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
+clocksource:                       'hpet' wd_nsec: 2714063240 wd_now: 233d18fe wd_last: 130fc40a mask: ffffffff
+clocksource:                       'tsc' cs_nsec: 2716712517 cs_now: 62d908cad cs_last: 447857457 mask: ffffffffffffffff
+clocksource:                       'tsc' is current clocksource.
+tsc: Marking TSC unstable due to clocksource watchdog
+TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
+sched_clock: Marking unstable (6086123947, 1879358546)<-(8399557459, -433673846)
+netlink: 'trigger': attribute type 16 has an invalid length.
+clocksource: Not enough CPUs to check clocksource 'tsc'.
+clocksource: Switched to clocksource hpet
+netlink: 'trigger': attribute type 16 has an invalid length.
+netlink: 'trigger': attribute type 16 has an invalid length.
+netlink: 'trigger': attribute type 16 has an invalid length.
+------------[ cut here ]------------
+WARNING: CPU: 0 PID: 16 at net/netfilter/nf_tables_api.c:4497 nft_set_destroy+0x316/0x400
+CPU: 0 PID: 16 Comm: kworker/0:1 Tainted: G    B             5.15.40-nexus-kasan #1
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+Workqueue: events nf_tables_trans_destroy_work
+RIP: 0010:nft_set_destroy+0x316/0x400
+Code: 03 80 3c 02 00 0f 85 fc 00 00 00 48 8b 7d 30 e8 00 93 77 ff 48 89 ef 48 83 c4 20 5b 5d 41 5c 41 5d 41 5e 41 5f e9 ba bc 6c ff <0f> 0b 48 83 c4 20 5b 5d 41 5c 41 5d 41 5e 41 5f c3 48 8b 7c 24 10
+RSP: 0018:ffff888003e7fcc8 EFLAGS: 00000202
+RAX: 0000000000000008 RBX: ffff888003e7fd58 RCX: ffffffff81108640
+RDX: 0000000000000000 RSI: ffff888005f2d400 RDI: ffff888005f2d464
+RBP: ffff888005f2d400 R08: 0000000000000000 R09: ffffffff82b2970b
+R10: fffffbfff05652e1 R11: 0000000000000001 R12: dead000000000122
+R13: dead000000000100 R14: ffff888005f69720 R15: dffffc0000000000
+FS:  0000000000000000(0000) GS:ffffffff82871000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007ffe578899d8 CR3: 0000000005f10000 CR4: 00000000000006f0
+Call Trace:
+ <TASK>
+ ? process_one_work+0x720/0x1370
+ nf_tables_trans_destroy_work+0x5bb/0x780
+ ? nf_tables_destroy_set+0xa0/0xa0
+ ? read_word_at_a_time+0xe/0x20
+ ? strscpy+0xa0/0x2a0
+ process_one_work+0x755/0x1370
+ worker_thread+0x4ba/0x1100
+ ? process_one_work+0x1370/0x1370
+ kthread+0x2fd/0x3c0
+ ? set_kthread_struct+0x100/0x100
+ ret_from_fork+0x22/0x30
+ </TASK>
+---[ end trace 2f43b66f8d5be987 ]---
+=== NEXUS_TRIGGER_EXIT unpatched-kasan rc=0 taint_before=0 taint_after=544 ===
+=== NEXUS_DMESG_BEGIN unpatched-kasan ===
+Linux version 5.15.40-nexus-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:05:57 IST 2026
+Command line: console=ttyS0 nokaslr rdinit=/init panic=1
+x86/fpu: x87 FPU will use FXSAVE
+signal: max sigframe size: 1040
+BIOS-provided physical RAM map:
+BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved
+BIOS-e820: [mem 0x0000000000100000-0x000000007ffdffff] usable
+BIOS-e820: [mem 0x000000007ffe0000-0x000000007fffffff] reserved
+BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
+NX (Execute Disable) protection: active
+SMBIOS 2.8 present.
+DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+tsc: Fast TSC calibration using PIT
+tsc: Detected 3019.314 MHz processor
+e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
+e820: remove [mem 0x000a0000-0x000fffff] usable
+last_pfn = 0x7ffe0 max_arch_pfn = 0x400000000
+x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+found SMP MP-table at [mem 0x000f5ba0-0x000f5baf]
+RAMDISK: [mem 0x7fe78000-0x7ffdffff]
+ACPI: Early table checksum verification disabled
+ACPI: RSDP 0x00000000000F59E0 000014 (v00 BOCHS )
+ACPI: RSDT 0x000000007FFE18FE 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: FACP 0x000000007FFE17B2 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: DSDT 0x000000007FFE0040 001772 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: FACS 0x000000007FFE0000 000040
+ACPI: APIC 0x000000007FFE1826 000078 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: HPET 0x000000007FFE189E 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: WAET 0x000000007FFE18D6 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+ACPI: Reserving FACP table memory at [mem 0x7ffe17b2-0x7ffe1825]
+ACPI: Reserving DSDT table memory at [mem 0x7ffe0040-0x7ffe17b1]
+ACPI: Reserving FACS table memory at [mem 0x7ffe0000-0x7ffe003f]
+ACPI: Reserving APIC table memory at [mem 0x7ffe1826-0x7ffe189d]
+ACPI: Reserving HPET table memory at [mem 0x7ffe189e-0x7ffe18d5]
+ACPI: Reserving WAET table memory at [mem 0x7ffe18d6-0x7ffe18fd]
+Zone ranges:
+  DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+  DMA32    [mem 0x0000000001000000-0x000000007ffdffff]
+  Normal   empty
+Movable zone start for each node
+Early memory node ranges
+  node   0: [mem 0x0000000000001000-0x000000000009efff]
+  node   0: [mem 0x0000000000100000-0x000000007ffdffff]
+Initmem setup node 0 [mem 0x0000000000001000-0x000000007ffdffff]
+On node 0, zone DMA: 1 pages in unavailable ranges
+On node 0, zone DMA: 97 pages in unavailable ranges
+On node 0, zone DMA32: 32 pages in unavailable ranges
+kasan: KernelAddressSanitizer initialized
+ACPI: PM-Timer IO Port: 0x608
+ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+IOAPIC[0]: apic_id 0, version 32, address 0xfec00000, GSI 0-23
+ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+ACPI: Using ACPI (MADT) for SMP configuration information
+ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[mem 0x80000000-0xfffbffff] available for PCI devices
+clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+pcpu-alloc: s0 r0 d32768 u32768 alloc=1*32768
+pcpu-alloc: [0] 0 
+Built 1 zonelists, mobility grouping on.  Total pages: 515808
+Kernel command line: console=ttyS0 nokaslr rdinit=/init panic=1
+Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+mem auto-init: stack:off, heap alloc:off, heap free:off
+Memory: 1748756K/2096632K available (18439K kernel code, 3297K rwdata, 2824K rodata, 1276K init, 2544K bss, 347620K reserved, 0K cma-reserved)
+**********************************************************
+**   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **
+**                                                      **
+** This system shows unhashed kernel memory addresses   **
+** via the console, logs, and other interfaces. This    **
+** might reduce the security of your system.            **
+**                                                      **
+** If you see this message and you are not debugging    **
+** the kernel, report this immediately to your system   **
+** administrator!                                       **
+**                                                      **
+**   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **
+**********************************************************
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+ftrace: allocating 19738 entries in 78 pages
+ftrace: allocated 78 pages with 4 groups
+NR_IRQS: 4352, nr_irqs: 48, preallocated irqs: 16
+random: get_random_bytes called from start_kernel+0x1cb/0x33d with crng_init=0
+Console: colour VGA+ 80x25
+printk: console [ttyS0] enabled
+ACPI: Core revision 20210730
+clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+APIC: Switch to symmetric I/O mode setup
+..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2b858a84864, max_idle_ns: 440795285637 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 6038.62 BogoMIPS (lpj=12077256)
+pid_max: default: 32768 minimum: 301
+Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+process: using AMD E400 aware idle routine
+Last level iTLB entries: 4KB 512, 2MB 255, 4MB 127
+Last level dTLB entries: 4KB 512, 2MB 255, 4MB 127, 1GB 0
+CPU: AMD QEMU Virtual CPU version 2.5+ (family: 0xf, model: 0x6b, stepping: 0x1)
+Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+Spectre V2 : Mitigation: Retpolines
+Spectre V2 : Spectre v2 / SpectreRSB mitigation: Filling RSB on context switch
+Performance Events: PMU not available due to virtualization, using software events only.
+devtmpfs: initialized
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+futex hash table entries: 256 (order: 0, 6144 bytes, linear)
+NET: Registered PF_NETLINK/PF_ROUTE protocol family
+thermal_sys: Registered thermal governor 'step_wise'
+thermal_sys: Registered thermal governor 'user_space'
+cpuidle: using governor ladder
+ACPI: Added _OSI(Module Device)
+ACPI: Added _OSI(Processor Device)
+ACPI: Added _OSI(3.0 _SCP Extensions)
+ACPI: Added _OSI(Processor Aggregator Device)
+ACPI: Added _OSI(Linux-Dell-Video)
+ACPI: Added _OSI(Linux-Lenovo-NV-HDMI-Audio)
+ACPI: Added _OSI(Linux-HPI-Hybrid-Graphics)
+ACPI Error: AE_BAD_PARAMETER, During Region initialization (20210730/tbxfload-52)
+ACPI: Unable to load the System Description Tables
+ACPI Error: Could not remove SCI handler (20210730/evmisc-251)
+clocksource: Switched to clocksource tsc-early
+pnp: PnP ACPI: disabled
+clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+NET: Registered PF_INET protocol family
+IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+TCP bind hash table entries: 16384 (order: 5, 131072 bytes, linear)
+TCP: Hash tables configured (established 16384 bind 16384)
+UDP hash table entries: 1024 (order: 3, 32768 bytes, linear)
+UDP-Lite hash table entries: 1024 (order: 3, 32768 bytes, linear)
+platform rtc_cmos: registered platform RTC device (no PNP device found)
+Unpacking initramfs...
+Freeing initrd memory: 1440K
+workingset: timestamp_bits=62 max_order=19 bucket_order=0
+9p: Installing v9fs 9p2000 file system support
+io scheduler mq-deadline registered
+io scheduler kyber registered
+Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+i8042: PNP: No PS/2 controller found.
+i8042: Probing ports directly.
+serio: i8042 KBD port at 0x60,0x64 irq 1
+serio: i8042 AUX port at 0x60,0x64 irq 12
+NET: Registered PF_INET6 protocol family
+input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input0
+Segment Routing with IPv6
+In-situ OAM (IOAM) with IPv6
+sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+9pnet: Installing 9P2000 support
+sched_clock: Marking stable (2767204319, 1879358546)->(5080236711, -433673846)
+Freeing unused kernel image (initmem) memory: 1276K
+tsc: Refined TSC clocksource calibration: 3001.589 MHz
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2b442296394, max_idle_ns: 440795353799 ns
+clocksource: Switched to clocksource tsc
+Write protecting the kernel read-only data: 24576k
+Freeing unused kernel image (text/rodata gap) memory: 2040K
+Freeing unused kernel image (rodata/data gap) memory: 1272K
+Run /init as init process
+  with arguments:
+    /init
+  with environment:
+    HOME=/
+    TERM=linux
+random: fast init done
+input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
+netlink: 'trigger': attribute type 16 has an invalid length.
+==================================================================
+BUG: KASAN: use-after-free in nf_tables_bind_set+0x69f/0x960
+Read of size 4 at addr ffff888005f5f870 by task trigger/30
+
+CPU: 0 PID: 30 Comm: trigger Not tainted 5.15.40-nexus-kasan #1
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+Call Trace:
+ <TASK>
+ print_address_description.constprop.0+0x21/0x180
+ ? nf_tables_bind_set+0x69f/0x960
+ kasan_report.cold+0x7e/0x119
+ ? nf_tables_bind_set+0x69f/0x960
+ nf_tables_bind_set+0x69f/0x960
+ ? nf_jiffies64_to_msecs+0x10/0x10
+ ? nla_strcmp+0x1c/0xf0
+ ? nft_set_lookup_global+0x86/0x330
+ nft_lookup_init+0x454/0x610
+ nft_expr_init+0x11e/0x260
+ ? nft_delchain+0x310/0x310
+ ? deref_stack_reg+0xcf/0x170
+ ? nla_get_range_signed+0x350/0x350
+ ? unwind_next_frame+0x1196/0x1ad0
+ ? arch_stack_walk+0x64/0xf0
+ ? deref_stack_reg+0xcf/0x170
+ nft_set_elem_expr_alloc+0x1b/0x1e0
+ nft_add_set_elem+0x3bb/0x2c50
+ ? __unwind_start+0x3ee/0x7d0
+ ? __kernel_text_address+0x56/0xa0
+ ? nf_tables_delsetelem+0x8b0/0x8b0
+ ? arch_stack_walk+0x9e/0xf0
+ ? stack_trace_snprint+0xd0/0xd0
+ ? __kasan_slab_alloc+0x60/0x80
+ ? kmem_cache_alloc+0xe3/0x230
+ ? skb_clone+0x102/0x300
+ ? nfnetlink_rcv_batch+0x17f/0x1920
+ ? nfnetlink_rcv+0x2c1/0x340
+ ? netlink_unicast+0x6a4/0x9d0
+ ? netlink_sendmsg+0x742/0xbe0
+ ? __sys_sendto+0x2ac/0x2f0
+ ? __x64_sys_sendto+0xdc/0x1b0
+ ? do_syscall_64+0x43/0x90
+ ? entry_SYSCALL_64_after_hwframe+0x44/0xae
+ ? stack_trace_save+0x90/0xc0
+ ? stack_trace_snprint+0xd0/0xd0
+ ? nla_strcmp+0x1c/0xf0
+ ? nla_strcmp+0x1c/0xf0
+ ? nft_set_lookup_global+0x86/0x330
+ nf_tables_newsetelem+0x541/0x9c0
+ ? nft_add_set_elem+0x2c50/0x2c50
+ ? mutex_lock+0xd0/0xd0
+ nfnetlink_rcv_batch+0xed9/0x1920
+ ? nfnetlink_net_init+0x180/0x180
+ ? arch_stack_walk+0x64/0xf0
+ ? deref_stack_reg+0xcf/0x170
+ ? memset+0x20/0x40
+ ? __nla_validate_parse+0xaf/0x22c0
+ ? nla_get_range_signed+0x350/0x350
+ ? stack_trace_save+0x90/0xc0
+ ? bucket_table_alloc.isra.0+0x3d0/0x3d0
+ ? __netlink_lookup+0x242/0x3b0
+ nfnetlink_rcv+0x2c1/0x340
+ ? nfnetlink_rcv_batch+0x1920/0x1920
+ netlink_unicast+0x6a4/0x9d0
+ ? netlink_detachskb+0x60/0x60
+ ? __alloc_skb+0x113/0x2b0
+ netlink_sendmsg+0x742/0xbe0
+ ? netlink_broadcast_filtered+0xc30/0xc30
+ ? __fget_light+0x56/0x520
+ __sys_sendto+0x2ac/0x2f0
+ ? __x64_sys_getpeername+0xb0/0xb0
+ ? __rseq_handle_notify_resume+0x5c0/0x980
+ ? vfs_write+0x2c9/0x7a0
+ ? ksys_write+0xed/0x1c0
+ ? __x64_sys_read+0xb0/0xb0
+ __x64_sys_sendto+0xdc/0x1b0
+ ? exit_to_user_mode_prepare+0x2e/0x130
+ ? syscall_exit_to_user_mode+0x1c/0x50
+ do_syscall_64+0x43/0x90
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+RIP: 0033:0x44d77a
+Code: d8 64 89 02 48 c7 c0 ff ff ff ff eb b9 0f 1f 00 f3 0f 1e fa 41 89 ca 64 8b 04 25 18 00 00 00 85 c0 75 15 b8 2c 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 7e c3 0f 1f 44 00 00 41 54 48 83 ec 30 44 89
+RSP: 002b:00007ffe5788b9e8 EFLAGS: 00000246 ORIG_RAX: 000000000000002c
+RAX: ffffffffffffffda RBX: 00007ffe5788ba50 RCX: 000000000044d77a
+RDX: 00000000000000a0 RSI: 00007ffe5788ba50 RDI: 0000000000000003
+RBP: 0000000000000003 R08: 00007ffe5788b9fc R09: 000000000000000c
+R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffe5788b9fc
+R13: 0000000000000000 R14: 000000000049c0d8 R15: 0000000000000001
+ </TASK>
+
+Allocated by task 30:
+ kasan_save_stack+0x1b/0x40
+ __kasan_kmalloc+0x7b/0x90
+ nft_expr_init+0xb6/0x260
+ nft_set_elem_expr_alloc+0x1b/0x1e0
+ nft_add_set_elem+0x3bb/0x2c50
+ nf_tables_newsetelem+0x541/0x9c0
+ nfnetlink_rcv_batch+0xed9/0x1920
+ nfnetlink_rcv+0x2c1/0x340
+ netlink_unicast+0x6a4/0x9d0
+ netlink_sendmsg+0x742/0xbe0
+ __sys_sendto+0x2ac/0x2f0
+ __x64_sys_sendto+0xdc/0x1b0
+ do_syscall_64+0x43/0x90
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+
+Freed by task 30:
+ kasan_save_stack+0x1b/0x40
+ kasan_set_track+0x1b/0x20
+ kasan_set_free_info+0x20/0x30
+ __kasan_slab_free+0xec/0x120
+ kfree+0xb7/0x270
+ nft_set_elem_expr_alloc+0x180/0x1e0
+ nft_add_set_elem+0x3bb/0x2c50
+ nf_tables_newsetelem+0x541/0x9c0
+ nfnetlink_rcv_batch+0xed9/0x1920
+ nfnetlink_rcv+0x2c1/0x340
+ netlink_unicast+0x6a4/0x9d0
+ netlink_sendmsg+0x742/0xbe0
+ __sys_sendto+0x2ac/0x2f0
+ __x64_sys_sendto+0xdc/0x1b0
+ do_syscall_64+0x43/0x90
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+
+The buggy address belongs to the object at ffff888005f5f840
+ which belongs to the cache kmalloc-64 of size 64
+The buggy address is located 48 bytes inside of
+ 64-byte region [ffff888005f5f840, ffff888005f5f880)
+The buggy address belongs to the page:
+page:ffffea000017d7c0 refcount:1 mapcount:0 mapping:0000000000000000 index:0xffff888005f5fc40 pfn:0x5f5f
+flags: 0x4000000000000200(slab|zone=1)
+raw: 4000000000000200 ffff888003440a48 ffff888003440a48 ffff888003442cc0
+raw: ffff888005f5fc40 0000000000080006 00000001ffffffff 0000000000000000
+page dumped because: kasan: bad access detected
+
+Memory state around the buggy address:
+ ffff888005f5f700: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff888005f5f780: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+>ffff888005f5f800: fc fc fc fc fc fc fc fc fa fb fb fb fb fb fb fb
+                                                             ^
+ ffff888005f5f880: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff888005f5f900: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+==================================================================
+Disabling lock debugging due to kernel taint
+netlink: 'trigger': attribute type 16 has an invalid length.
+netlink: 'trigger': attribute type 16 has an invalid length.
+netlink: 'trigger': attribute type 16 has an invalid length.
+clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
+clocksource:                       'hpet' wd_nsec: 2714063240 wd_now: 233d18fe wd_last: 130fc40a mask: ffffffff
+clocksource:                       'tsc' cs_nsec: 2716712517 cs_now: 62d908cad cs_last: 447857457 mask: ffffffffffffffff
+clocksource:                       'tsc' is current clocksource.
+tsc: Marking TSC unstable due to clocksource watchdog
+TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
+sched_clock: Marking unstable (6086123947, 1879358546)<-(8399557459, -433673846)
+netlink: 'trigger': attribute type 16 has an invalid length.
+clocksource: Not enough CPUs to check clocksource 'tsc'.
+clocksource: Switched to clocksource hpet
+netlink: 'trigger': attribute type 16 has an invalid length.
+netlink: 'trigger': attribute type 16 has an invalid length.
+netlink: 'trigger': attribute type 16 has an invalid length.
+------------[ cut here ]------------
+WARNING: CPU: 0 PID: 16 at net/netfilter/nf_tables_api.c:4497 nft_set_destroy+0x316/0x400
+CPU: 0 PID: 16 Comm: kworker/0:1 Tainted: G    B             5.15.40-nexus-kasan #1
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+Workqueue: events nf_tables_trans_destroy_work
+RIP: 0010:nft_set_destroy+0x316/0x400
+Code: 03 80 3c 02 00 0f 85 fc 00 00 00 48 8b 7d 30 e8 00 93 77 ff 48 89 ef 48 83 c4 20 5b 5d 41 5c 41 5d 41 5e 41 5f e9 ba bc 6c ff <0f> 0b 48 83 c4 20 5b 5d 41 5c 41 5d 41 5e 41 5f c3 48 8b 7c 24 10
+RSP: 0018:ffff888003e7fcc8 EFLAGS: 00000202
+RAX: 0000000000000008 RBX: ffff888003e7fd58 RCX: ffffffff81108640
+RDX: 0000000000000000 RSI: ffff888005f2d400 RDI: ffff888005f2d464
+RBP: ffff888005f2d400 R08: 0000000000000000 R09: ffffffff82b2970b
+R10: fffffbfff05652e1 R11: 0000000000000001 R12: dead000000000122
+R13: dead000000000100 R14: ffff888005f69720 R15: dffffc0000000000
+FS:  0000000000000000(0000) GS:ffffffff82871000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007ffe578899d8 CR3: 0000000005f10000 CR4: 00000000000006f0
+Call Trace:
+ <TASK>
+ ? process_one_work+0x720/0x1370
+ nf_tables_trans_destroy_work+0x5bb/0x780
+ ? nf_tables_destroy_set+0xa0/0xa0
+ ? read_word_at_a_time+0xe/0x20
+ ? strscpy+0xa0/0x2a0
+ process_one_work+0x755/0x1370
+ worker_thread+0x4ba/0x1100
+ ? process_one_work+0x1370/0x1370
+ kthread+0x2fd/0x3c0
+ ? set_kthread_struct+0x100/0x100
+ ret_from_fork+0x22/0x30
+ </TASK>
+---[ end trace 2f43b66f8d5be987 ]---
+=== NEXUS_DMESG_END unpatched-kasan ===
+NEXUS_COMPARE_DONE unpatched-kasan rc=0 taint_after=544
+reboot: Restarting system
+reboot: machine restart

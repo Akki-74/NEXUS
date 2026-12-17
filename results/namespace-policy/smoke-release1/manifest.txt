@@ -1,0 +1,13 @@
+run_id=smoke-release1
+experiment=false
+kernel_provenance=kernel-patched.manifest.txt
+QEMU emulator version 6.2.0 (Debian 1:6.2+dfsg-2ubuntu6.31)
+11.4.0
+qemu-system-x86_64 -accel tcg -smp 1 -m 512M -display none -serial stdio -monitor none -no-reboot -nic none -kernel /mnt/c/Users/akank/Downloads/NEXUS/env/kernel/bzImage-patched -initrd /tmp/nexus-smoke.wgRQXT/guest.cpio.gz -append console=ttyS0\ nokaslr\ rdinit=/init\ panic=1
+2b5b1f1301e706b81dfaa2b1407aeb9697e8ddf4fb91398032d59d7d76eda661  /mnt/c/Users/akank/Downloads/NEXUS/env/kernel/bzImage-patched
+6099a2d79f223cccf8da9eb5b70447ff90ce4cbcc7e7e8e3b438d32af12f90a4  /mnt/c/Users/akank/Downloads/NEXUS/env/rootfs/initramfs.cpio.gz
+489eac134cb43b92189286a506461fa0fcba9ba516d0db3bbec8abfd623d59d3  /tmp/nexus-smoke.wgRQXT/guest.cpio.gz
+ca4b0728bd4917b010b1ce65f35c15baaaed864701dae051e5554621339a3f4a  /tmp/nexus-smoke.wgRQXT/stage/nexus-policy-probe
+9ca450df2f854b6618de7daaeb353e82b395d239a94a64a2ccf01aedfd96725b  /mnt/c/Users/akank/Downloads/NEXUS/env/namespace_policy_probe.c
+c6259e38b90ba777b74462544b16cd538be4b14cdb368422601d972d24b1d5c9  /mnt/c/Users/akank/Downloads/NEXUS/env/namespace_policy_guest.sh
+a65fcbbaeabe7afd81bda57abded2bed4eff66cdff65ce8355d744846ce3ddf3  env/test_namespaces.sh

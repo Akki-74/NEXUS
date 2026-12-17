@@ -84,10 +84,26 @@
 
 ---
 
-## Project Status: All Planned Phases (0–5) Complete! 🎉
-- Phase 0: Repository structure & architecture ✅
-- Phase 1: Vulnerability anatomy & deep dive ✅
-- Phase 2: QEMU lab environment (3 kernels + initramfs) ✅
-- Phase 3: Exploit modules & initramfs integration ✅
-- Phase 4: Empirical reproduction & patch verification ✅
-- Phase 5: Mitigation & defense evaluation ✅
+## Session 6: 2026-12-17 (Release 1 Verification)
+### Progress
+- ✅ **Isolated Kernel Builds & Build Provenance (`env/kernel/build_variant.sh`)**:
+  - Replaced shared in-place source mutation (`apply_cve_fix.py`) with isolated `git archive HEAD` builds in `/tmp` ext4, applying [`patches/0002-linux-5.15-netfilter-fix.patch`](patches/0002-linux-5.15-netfilter-fix.patch) (`f692bcffd1f2`, 5.15 stable backport of `520778042ccc`).
+  - Built all four variants (`baseline`, `kasan`, `patched`, `patched-kasan`) with effective `.config` snapshots and SHA256 manifests saved in `env/kernel/manifests/`.
+- ✅ **Matched Before/After KASAN Evidence (`env/verify_patch_kasan.sh`)**:
+  - Verified identical KASAN VM configurations (`-m 2G`) running `/bin/trigger` on `5.15.40-nexus-kasan` vs `5.15.40-nexus-patched-kasan`.
+  - Saved full serial logs, effective `.config`s, and manifest in `results/traces/matched-kasan-comparison/`: unpatched KASAN triggers UAF + `LIST_POISON` (`taint_after=544`), while patched KASAN returns `-95` cleanly (`taint_after=0`, zero warnings).
+- ✅ **Benchmark Correctness & Multi-Run Profiling (`bench/bench_netlink.c`, `bench/run_benchmarks.sh`)**:
+  - Added `nft_send_quiet()` in `exploit/common/netlink_helpers.{c,h}` so zero console I/O runs inside the timed interval; fixed non-zero exit codes on invalid arguments or incomplete runs and added requested vs completed cycle tracking.
+  - Executed 5 rotated QEMU boots per variant (20 runs total, 500 cycles + 20 warmup cycles each) in `results/benchmarks/runs/release1-v1/`.
+  - Updated `results/benchmarks/benchmark_summary.md` and `kernel_metrics.csv` with per-run data, spread (min–max, IQR), tested-memory labels, and removal of unsupported CPU-cycle claims.
+- ✅ **Shared QEMU Runner & Smoke Test Polish (`env/lib/qemu_runner.sh`, `env/test_namespaces.sh`)**:
+  - Extracted shared QEMU FIFO runner with `/ # ` prompt synchronization and provenance copying; verified clean smoke run in `results/namespace-policy/smoke-release1/`.
+- ✅ **Milestone 2: Defensive Namespace Policy Experiment (`results/namespace-policy/patched-policy-v2/`)**:
+  - Added post-boot `sleep 2` settle delay and `10,000`-call warmup to `env/namespace_policy_guest.sh` and `env/namespace_policy_probe.c` so `ImExPS/2` driver initialization no longer overlaps measurement.
+  - Executed 5 alternating pairs (10 QEMU boots) on `5.15.40-nexus-patched`: `fork`/`waitpid` as UID `65534` succeeded 5/5 in both modes, `unshare(CLONE_NEWUSER|CLONE_NEWNET)` failed 5/5 with `ENOSPC` under `user.max_user_namespaces=0`, and settled `getpid` medians matched (`348.73 ns` default vs `307.44 ns` restricted).
+
+---
+
+## Current status
+
+Release 1 and Milestone 2 deliverables are verified and linked in the [evidence map](README.md). Remaining open items: wider workload coverage and repeated stability trials from the original roadmap.

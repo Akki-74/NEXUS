@@ -14,7 +14,7 @@ INITRD="rootfs/initramfs.cpio.gz"
 
 if [ ! -f "$KERNEL" ]; then
     echo "Error: Kernel not found at $KERNEL"
-    echo "Usage: ./run_qemu.sh [kernel/bzImage-baseline | kernel/bzImage-kasan | kernel/bzImage-patched]"
+    echo "Usage: ./run_qemu.sh [kernel/bzImage-baseline | kernel/bzImage-kasan | kernel/bzImage-patched | kernel/bzImage-patched-kasan]"
     exit 1
 fi
 

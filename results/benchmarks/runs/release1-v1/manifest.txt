@@ -1,0 +1,18 @@
+run_id=release1-v1
+timestamp_utc=2026-12-16T22:52:48Z
+runs=5
+rounds_per_run=500
+warmup_cycles=20
+variants=baseline patched kasan patched-kasan
+qemu_version=QEMU emulator version 6.2.0 (Debian 1:6.2+dfsg-2ubuntu6.31)
+gcc_version=gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+6099a2d79f223cccf8da9eb5b70447ff90ce4cbcc7e7e8e3b438d32af12f90a4  /mnt/c/Users/akank/Downloads/NEXUS/env/rootfs/initramfs.cpio.gz
+41094946e6fecbeeb3723a2c4163c0feb7dd483dc6323d8677cfbf2fe0755863  /tmp/nexus-bench.YtCmZk/guest.cpio.gz
+c7f1612913f141994ab5fd1acd102bb42aa53db03fdea22075dc1ee3810e843c  /mnt/c/Users/akank/Downloads/NEXUS/bench/bench_netlink
+1bfe6ab753c5d808e5213634e9bd08dc4b2eadb6fdd040492b8c0f9d7811175d  /mnt/c/Users/akank/Downloads/NEXUS/bench/bench_netlink.c
+31a20f2fb97fd5d472c2f6edf814c0fa126303f4d8dda965da7fa0ff65d4d734  /mnt/c/Users/akank/Downloads/NEXUS/bench/bench_guest.sh
+efdb284f61f30a82ef1bf11e86309a96ebd535873e11c0bdcb08915c521140fa  bench/run_benchmarks.sh
+9bf53c91a0bdb090c7183e4cc0660496c2d2bfb7570f916392b292370b75d3ea  /mnt/c/Users/akank/Downloads/NEXUS/env/kernel/bzImage-baseline
+2b5b1f1301e706b81dfaa2b1407aeb9697e8ddf4fb91398032d59d7d76eda661  /mnt/c/Users/akank/Downloads/NEXUS/env/kernel/bzImage-patched
+a683dafd7e709b47083389a3c2b7b11011acb51ddb41822c493e9ef92d4bc16d  /mnt/c/Users/akank/Downloads/NEXUS/env/kernel/bzImage-kasan
+d287ec8fd920a37b92c19b61a3d1a78ce02e900ceba033cf57078032a297919c  /mnt/c/Users/akank/Downloads/NEXUS/env/kernel/bzImage-patched-kasan
