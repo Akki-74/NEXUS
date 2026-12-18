@@ -1,0 +1,11 @@
+pair,policy,uid,syscall_count,getpid_ns_per_call,unshare_errno
+1,default,65534,100000,400.38,0
+1,restricted,65534,100000,415.06,28
+2,restricted,65534,100000,272.86,28
+2,default,65534,100000,351.02,0
+3,default,65534,100000,349.16,0
+3,restricted,65534,100000,1593.49,28
+4,restricted,65534,100000,446.54,28
+4,default,65534,100000,391.84,0
+5,default,65534,100000,416.14,0
+5,restricted,65534,100000,283.63,28

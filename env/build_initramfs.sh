@@ -27,7 +27,7 @@ cp busybox initramfs/bin/
 cd initramfs
 for cmd in sh ls cat mount umount uname echo dmesg id whoami touch mkdir mknod \
            chmod chown cp mv rm ps kill sleep date ifconfig ip grep sed awk wc \
-           tar gzip hostname su setsid clear unshare nsenter \
+           tar gzip hostname su setsid clear unshare nsenter reboot poweroff \
            head tail hexdump dd xargs sort tr cut tee ln find which env \
            free top df du stat readlink basename dirname vi; do
     ln -sf busybox bin/$cmd

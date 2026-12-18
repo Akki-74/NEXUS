@@ -1,127 +1,38 @@
-# CVE-2022-32250 Differential Analysis & Patch Verification
+# Differential evidence for CVE-2022-32250
 
-**Target Vulnerability**: CVE-2022-32250 (`nf_tables` expression object lifetime UAF)  
-**Baseline Kernel**: Linux 5.15.40 unpatched (`bzImage-kasan`)  
-**Patched Kernel**: Linux 5.15.40 + Commit `f36736fbd484` (`bzImage-patched`)  
-**Test Platform**: QEMU x86_64 guest running BusyBox initramfs  
-**Test Binary**: `exploit/trigger` (8 rounds of dual-variant lookup set expression injections)  
+This document records the matched diagnostic comparison between unpatched Linux `v5.15.40` and the Linux 5.15 stable fix ([`patches/0002-linux-5.15-netfilter-fix.patch`](../patches/0002-linux-5.15-netfilter-fix.patch)), both built from isolated `git archive HEAD` snapshots with identical `nexus_kasan.config` sanitizer settings and run under identical QEMU TCG arguments (`-m 2G`).
 
----
+## 1. Matched KASAN Diagnostic Comparison
 
-## 1. Executive Summary
+| Dimension | Unpatched KASAN (`bzImage-kasan`) | Patched KASAN (`bzImage-patched-kasan`) |
+|---|---|---|
+| **Kernel release** | `5.15.40-nexus-kasan` | `5.15.40-nexus-patched-kasan` |
+| **Source commit** | `ae766496dbd448eea2af4b3be8e2b2172ce38a79` (`v5.15.40`) | `ae766496dbd448eea2af4b3be8e2b2172ce38a79` + `0002-linux-5.15-netfilter-fix.patch` |
+| **Build manifest** | [`kernel-kasan.manifest.txt`](../results/traces/matched-kasan-comparison/kernel-kasan.manifest.txt) | [`kernel-patched-kasan.manifest.txt`](../results/traces/matched-kasan-comparison/kernel-patched-kasan.manifest.txt) |
+| **Effective `.config`** | [`kernel-kasan.config`](../results/traces/matched-kasan-comparison/kernel-kasan.config) | [`kernel-patched-kasan.config`](../results/traces/matched-kasan-comparison/kernel-patched-kasan.config) |
+| **Full guest log** | [`unpatched-kasan.log`](../results/traces/matched-kasan-comparison/unpatched-kasan.log) | [`patched-kasan.log`](../results/traces/matched-kasan-comparison/patched-kasan.log) |
+| **Userspace error (`NEWSETELEM +lookup`)** | `-95 (Operation not supported)` (`-EOPNOTSUPP`) | `-95 (Operation not supported)` (`-EOPNOTSUPP`) across all 8 rounds |
+| **KASAN finding** | `BUG: KASAN: use-after-free in nf_tables_bind_set+0x69f/0x960` (Read of size 4 in `kmalloc-64`) | **None** |
+| **Teardown (`DELTABLE nexus`)** | `WARNING` in `nft_set_destroy+0x316/0x400` (`R12: dead000000000122`, `R13: dead000000000100`) | Clean `OK`, zero warnings |
+| **Kernel taint (`taint_before -> taint_after`)** | `0 -> 544` (`TAINT_BAD_PAGE \| TAINT_WARN`) | `0 -> 0` |
 
-This report documents the empirical verification and differential behavior of the Linux kernel netfilter subsystem before and after applying upstream fix `f36736fbd48491a8d85cd22f4740d542c5a1546e` ("netfilter: nf_tables: disallow non-stateful expression in sets earlier").
+Run provenance (QEMU version, command line, initramfs SHA256, trigger SHA256, and verification flags) is stored in [`results/traces/matched-kasan-comparison/manifest.txt`](../results/traces/matched-kasan-comparison/manifest.txt) and reproduced via [`env/verify_patch_kasan.sh`](../env/verify_patch_kasan.sh).
 
-The empirical results directly validate the theoretical root-cause analysis:
-- On the **unpatched kernel**, the delayed statefulness check allocates an `nft_expr` in `kmalloc-64`, links it into the target set's binding list, and frees the object without unbinding. The subsequent bind operation in Round 2 triggers an immediate **KASAN Use-After-Free** detection in `nf_tables_bind_set()`, followed by **list poisoning warnings** during namespace teardown.
-- On the **patched kernel**, moving the `NFT_EXPR_STATEFUL` check to the start of `nft_expr_init()` rejects invalid expressions before any memory allocation or list linking occurs. The exact same test suite completes 8 rounds and table teardown with **zero memory corruption, zero KASAN reports, and clean transaction semantics**.
+### Why Userspace Behavior Alone Is Insufficient
 
----
+On Round 1, both kernels return the exact same `-95 (Operation not supported)` Netlink error for `NEWSETELEM +lookup`. On `5.15.40-nexus-kasan`, however, `nft_expr_init()` allocates a 64-byte expression in `kmalloc-64` and invokes `nft_lookup_init()` before `nft_set_elem_expr_alloc()` checks `NFT_EXPR_STATEFUL` and calls `kfree()`. Because `nft_expr_destroy()` does not unlink `priv->binding` from `s_target->bindings`, Round 2 triggers an immediate KASAN 4-byte read UAF in `nf_tables_bind_set+0x69f/0x960` at `ffff888005f6b870`, and `DELTABLE` hits `LIST_POISON` (`dead000000000122` / `dead000000000100`) in `nft_set_destroy+0x316/0x400`.
 
-## 2. Comparative Matrix
+On `5.15.40-nexus-patched-kasan`, moving the `NFT_EXPR_STATEFUL` check into `nft_expr_init()` prior to `kzalloc()` and `nf_tables_newexpr()` rejects the non-stateful expression before any allocation or set binding occurs. All 8 rounds and `DELTABLE nexus` complete with zero KASAN diagnostics, zero kernel warnings, and `taint_after=0`.
 
-| Evaluation Dimension | Unpatched Baseline (`bzImage-kasan`) | Patched Kernel (`bzImage-patched`) |
-|:---|:---|:---|
-| **Validation Point** | Post-initialization (`nft_set_elem_expr_alloc`) | Pre-allocation (`nft_expr_init`) |
-| **SLUB Allocation** | 64 bytes in `kmalloc-64` via `kzalloc` | **None** (rejected before `kzalloc`) |
-| **`set->bindings` State** | **Dangling pointer** retained to freed memory | **Empty / pristine** |
-| **Round 1 Result** | Returns `-EOPNOTSUPP` (leaves dangling node) | Returns `-EOPNOTSUPP` (clean rejection) |
-| **Round 2 Result** | **CRASH / KASAN UAF** (`nf_tables_bind_set`) | Clean execution (no memory errors) |
-| **KASAN Splat** | `BUG: KASAN: use-after-free in nf_tables_bind_set` | **None** |
-| **Teardown (`DELTABLE`)** | `WARNING: nft_set_destroy` (`LIST_POISON1`) | Clean `OK` |
-| **Kernel Taint** | `Tainted: G B` (Bad page / memory taint) | None (untouched) |
+*(Note: The `NEWSET +lookup (set variant)` sub-test in `trigger` logs `attribute type 16 has an invalid length` in both kernels due to attribute nesting in that sub-test, while `NEWSETELEM +lookup` exercises the vulnerable `nft_set_elem_expr_alloc()` path cleanly.)*
 
 ---
 
-## 3. Empirical Test Data
+## 2. Fix Identity {#fix-identity}
 
-### 3.1 Unpatched Kernel Behavior (`bzImage-kasan`)
-
-During Round 2 of the injection loop, `nf_tables_bind_set()` traversed `s_target->bindings` and attempted to read `binding->flags` at offset `+48` of the deallocated `kmalloc-64` object:
-
-```
-BUG: KASAN: use-after-free in nf_tables_bind_set+0x69f/0x960
-Read of size 4 at addr ffff888005fd2670 by task trigger/28
-
-Allocated by task 28:
- kasan_save_stack+0x1b/0x40
- __kasan_kmalloc+0x7b/0x90
- nft_expr_init+0xb6/0x260
- nft_set_elem_expr_alloc+0x1b/0x1e0
- nft_add_set_elem+0x3bb/0x2c50
- nf_tables_newsetelem+0x541/0x9c0
-
-Freed by task 28:
- kasan_save_stack+0x1b/0x40
- __kasan_slab_free+0xec/0x120
- kfree+0xb7/0x270
- nft_set_elem_expr_alloc+0x180/0x1e0
- nft_add_set_elem+0x3bb/0x2c50
- nf_tables_newsetelem+0x541/0x9c0
-```
-
-During table deletion (`DELTABLE nexus`), the kernel workqueue attempted to free the corrupted set binding list, triggering:
-
-```
-WARNING: CPU: 0 PID: 16 at net/netfilter/nf_tables_api.c:4497 nft_set_destroy+0x316/0x400
-R12: dead000000000122 R13: dead000000000100
-Call Trace:
- nf_tables_trans_destroy_work+0x5bb/0x780
- process_one_work+0x755/0x1370
- worker_thread+0x4ba/0x1100
-```
-*(Notice `R12` and `R13` hold `LIST_POISON1` and `LIST_POISON2`, confirming linked-list corruption).*
-
----
-
-### 3.2 Patched Kernel Behavior (`bzImage-patched`)
-
-The identical trigger binary was executed on the kernel with commit `f36736fbd484` applied:
-
-```
-/ # trigger
-=== CVE-2022-32250 :: nf_tables set-expression UAF trigger ===
-    target: bzImage-kasan (Linux 5.15.40)
-
-[+] unshared into fresh user+net namespace
-[*] uid=0 euid=0 gid=0
-[*] uid_map                         0          0          1
-[*] gid_map                         0          0          1
-[*] netns                  net:[4026531976]
-[*] userns                 user:[4026531975]
-
-[+] NEWTABLE nexus                                 -> OK
-[+] NEWSET s_target (map)                          -> OK
-[+] NEWSET s_holder                                -> OK
-
---- round 1/8 ---
-[!] NEWSETELEM +lookup (elem variant)              -> -95 (Operation not supported)
-...
---- round 8/8 ---
-[!] NEWSETELEM +lookup (elem variant)              -> -95 (Operation not supported)
-
-[*] tearing down: DELTABLE walks the poisoned binding list
-[+] DELTABLE nexus                                 -> OK
-
-[*] 8/16 attempts returned -EOPNOTSUPP (expected)
-
-[*] checking dmesg for a KASAN report...
-/ #
-```
-
-**Result**:
-- Netfilter correctly returned `-EOPNOTSUPP` (`-95`) without initializing any `nft_lookup` expression.
-- `dmesg` remained completely silent: zero memory access violations, zero list poison warnings, and zero kernel tainting.
-
----
-
-## 4. Defensive Architecture Takeaway
-
-CVE-2022-32250 highlights a fundamental defensive principle in kernel API design: **strict validation ordering**.
-
-1. **State Invariants Must Precede Subsystem Side-Effects**:  
-   If an object's validity depends on a static property (`NFT_EXPR_STATEFUL`), that property must be validated before invoking subsystem callbacks (`expr->ops->init()`) that register the object into global lists or increment reference counters.
-2. **Error-Path Cleanup Asymmetry**:  
-   When complex subsystems like Netfilter expose two-phase registration (allocate/init → commit/abort), failure paths that rely on generic deallocators (`kfree`) rather than explicit inverse operations (`unbind`) will inherently produce stale references if side-effects occurred prior to the check.
-3. **Defense-in-Depth Value of Sanitizers**:  
-   Standard regression tests would only observe that `-EOPNOTSUPP` was returned, easily masking the silent creation of a dangling pointer. KASAN instrumentation was critical in identifying the exact line where the stale pointer was traversed.
+- **Mainline commit**: [`520778042ccc`](https://github.com/torvalds/linux/commit/520778042ccca019f3ffa136dd0ca565c486cedd) (`netfilter: nf_tables: disallow non-stateful expression in sets earlier`)
+- **Linux 5.15 stable backport**: [`f692bcffd1f2`](https://github.com/gregkh/linux/commit/f692bcffd1f2ce5488d24fbcb8eab5f351abf79d), pinned in [`patches/0002-linux-5.15-netfilter-fix.patch`](../patches/0002-linux-5.15-netfilter-fix.patch) and applied by isolated kernel builds (`env/kernel/build_variant.sh`).
+- **Historical attribution notes**:
+  - Earlier planning docs used the nonexistent shorthand `520778042de0`.
+  - Earlier `patches/0001-fix-cve-2022-32250-upstream.patch` cited [`f36736fbd484`](https://github.com/gregkh/linux/commit/f36736fbd48491a8d85cd22f4740d542c5a1546e) (a different stable series backport), and the pre-Release-1 builder used in-place Python string substitutions (`apply_cve_fix.py`) that omitted `err = -EOPNOTSUPP;` above `NFT_EXPR_GC` and built the patched image without KASAN (`nexus_baseline.config`).
+  - Pre-isolation unpatched KASAN splat excerpt is preserved at [`results/traces/cve-2022-32250-kasan.log`](../results/traces/cve-2022-32250-kasan.log) for continuity; the matched KASAN evidence in Section 1 supersedes it.

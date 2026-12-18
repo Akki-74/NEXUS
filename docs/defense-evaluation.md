@@ -119,26 +119,11 @@ The vulnerability in `nft_set_elem_expr_alloc()` is a direct consequence of C's 
 
 ---
 
-## 6. Comprehensive Mitigation Comparison Matrix
+## 6. Evidence by mitigation
 
-| Mitigation Strategy | Layer | Blocks CVE-2022-32250? | Performance Cost | Upstream Adoption Status |
-|:---|:---|:---:|:---:|:---|
-| **Upstream Point Patch (`f36736fbd484`)** | Source / Logic | **Yes (100%)** | 0% | Merged in v5.18, backported to stable |
-| **`CONFIG_KASAN`** | Diagnostic | **Detects (100%)** | ~100-200% RAM, ~2x CPU | Debug / Test environments only |
-| **`CONFIG_RANDOM_KMALLOC_CACHES`** | Allocator | Mitigates spray (~94%) | < 1% | Mainline since Linux 6.6 |
-| **`CONFIG_SLAB_FREELIST_HARDENED`** | Allocator | Prevents freelist hijack | < 1.5% | Standard in production kernels |
-| **`CONFIG_SLAB_FREELIST_RANDOM`** | Allocator | Prevents adjacent grooming | < 0.5% | Standard in production kernels |
-| **Dedicated `kmem_cache` Isolation** | Subsystem | Prevents cross-type reuse | Negligible | Adopted selectively in netfilter |
-| **Disabling Unprivileged Userns** | Access Control | **Yes (100%)** | 0% | Distro sysctl / AppArmor 4.0 |
-| **Hardware Memory Tagging (MTE)** | Hardware | **Yes (100%)** | ~2-5% | ARMv8.5-A+ (in-kernel support active) |
-
----
-
-## 7. Conclusion & Research Takeaways
-
-1. **Point Patches vs. Structural Hardening**:  
-   While commit `f36736fbd484` completely resolves CVE-2022-32250 by aligning validation before allocation, structural defenses like `CONFIG_RANDOM_KMALLOC_CACHES` provide essential defense-in-depth against undiscovered zero-day UAF vulnerabilities in adjacent netfilter expression types.
-2. **The Unprivileged Namespace Trade-off**:  
-   Disabling unprivileged user namespaces eliminates the initial reachability of netfilter netlink interfaces for local non-root attackers, but introduces severe compatibility barriers for modern application sandboxes (browsers, containers).
-3. **The Future of Kernel Safety**:  
-   Eliminating this vulnerability class at scale requires shifting from reactive C cleanup paths to compiler-enforced lifetimes (Rust for Linux) and hardware-enforced pointer validation (ARM MTE).
+| Mechanism | Evidence available in NEXUS | Remaining question |
+|---|---|---|
+| Stable source fix | The 5.15 backport moves validation before initialization ([patch identity](differential-analysis.md#fix-identity)) and prevents KASAN UAF/warnings under matched instrumentation ([patched-kasan log](../results/traces/matched-kasan-comparison/patched-kasan.log)). | Table create/delete latency under TCG shows overlapping single-run ranges across variants ([benchmark summary](../results/benchmarks/benchmark_summary.md)); `nft_expr_init` micro-overhead is unmeasured. |
+| KASAN | The [matched comparison](../results/traces/matched-kasan-comparison/manifest.txt) and [historical trace](../results/traces/cve-2022-32250-kasan.log) record the UAF read, alloc/free stacks, and teardown poisoning, at ~20.0× median table create/delete latency overhead under TCG (`2G` tested VM setting). | Detection consistency across many randomized heap layouts is unmeasured. |
+| Namespace quota | The [5-pair guest experiment](../results/namespace-policy/patched-policy-v2/samples.csv) on `bzImage-patched` shows `fork`/`waitpid` as UID `65534` succeeds 5/5 in both modes and `unshare(CLONE_NEWUSER\|CLONE_NEWNET)` fails 5/5 with `ENOSPC` under `max_user_namespaces=0`; `getpid` medians were `391.84 ns` (default) vs `415.06 ns` (restricted, range `272.86–1,593.49 ns`). | Timing variance under TCG prevents establishing a policy cost from these five pairs; application compatibility beyond `fork`/namespace creation and runtime behavior under KVM/bare metal also require separate tests. |
+| Allocator and hardware proposals | Design analysis above. The 15/16 calculation assumes two independent, uniformly distributed choices among sixteen buckets. | Effectiveness and overhead on NEXUS remain unmeasured. |

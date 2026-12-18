@@ -1,0 +1,5 @@
+variant,runs,tested_mem_setting,image_bytes,median_op_us,min_op_us,max_op_us,iqr_op_us,median_cycle_us,median_ops_sec,run_id
+baseline,5,512M,3973872,28.91,23.25,33.28,5.71,57.83,34584.57,release1-v1
+patched,5,512M,3973840,28.17,21.58,32.44,7.93,56.35,35492.88,release1-v1
+kasan,5,2G,8849168,577.63,538.24,781.87,175.69,1155.25,1731.22,release1-v1
+patched-kasan,5,2G,8848592,556.83,491.33,607.77,64.24,1113.66,1795.88,release1-v1
