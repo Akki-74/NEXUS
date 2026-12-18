@@ -4,7 +4,7 @@ warmup=${2:-20}
 variant=${3:-unknown}
 
 echo "=== NEXUS_BENCH_GUEST_START variant=$variant rounds=$rounds warmup=$warmup ==="
-uname -r
+printf 'NEXUS_BENCH_UNAME %s\n' "$(uname -r)"
 if [ ! -x /nexus-bench-netlink ]; then
     echo "NEXUS_BENCH_FAIL missing_binary"
     /bin/busybox reboot -f

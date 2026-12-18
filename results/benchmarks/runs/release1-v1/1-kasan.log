@@ -1,4 +1,4 @@
-Linux version 5.15.40-nexus-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:05:57 IST 2026
+Linux version 5.15.40-nexus-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 18:58:49 IST 2026
 Command line: console=ttyS0 nokaslr rdinit=/init panic=1
 x86/fpu: x87 FPU will use FXSAVE
 signal: max sigframe size: 1040
@@ -13,7 +13,7 @@ NX (Execute Disable) protection: active
 SMBIOS 2.8 present.
 DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
 tsc: Fast TSC calibration using PIT
-tsc: Detected 3001.476 MHz processor
+tsc: Detected 2914.676 MHz processor
 last_pfn = 0x7ffe0 max_arch_pfn = 0x400000000
 x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
 found SMP MP-table at [mem 0x000f5ba0-0x000f5baf]
@@ -88,8 +88,8 @@ ACPI: Core revision 20210730
 clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
 APIC: Switch to symmetric I/O mode setup
 ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
-clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2b43b7a5d77, max_idle_ns: 440795210108 ns
-Calibrating delay loop (skipped), value calculated using timer frequency.. 6002.95 BogoMIPS (lpj=12005904)
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2a036b1ef46, max_idle_ns: 440795337005 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 5829.35 BogoMIPS (lpj=11658704)
 pid_max: default: 32768 minimum: 301
 Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
 Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
@@ -101,8 +101,6 @@ Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitizatio
 Spectre V2 : Mitigation: Retpolines
 Spectre V2 : Spectre v2 / SpectreRSB mitigation: Filling RSB on context switch
 Performance Events: PMU not available due to virtualization, using software events only.
-APIC calibration not consistent with PM-Timer: 101ms instead of 100ms
-APIC delta adjusted to PM-Timer: 6250009 (6349289)
 devtmpfs: initialized
 clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
 futex hash table entries: 256 (order: 0, 6144 bytes, linear)
@@ -138,6 +136,9 @@ workingset: timestamp_bits=62 max_order=19 bucket_order=0
 9p: Installing v9fs 9p2000 file system support
 io scheduler mq-deadline registered
 io scheduler kyber registered
+tsc: Refined TSC clocksource calibration: 2914.015 MHz
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2a00fa6714c, max_idle_ns: 440795284275 ns
+clocksource: Switched to clocksource tsc
 Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
 serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
 i8042: PNP: No PS/2 controller found.
@@ -150,45 +151,43 @@ Segment Routing with IPv6
 In-situ OAM (IOAM) with IPv6
 sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
 9pnet: Installing 9P2000 support
-sched_clock: Marking stable (2821424977, 1761534553)->(5002155966, -419196436)
+sched_clock: Marking stable (4923707125, 4914400382)->(11132774121, -1294666614)
 Freeing unused kernel image (initmem) memory: 1276K
 Write protecting the kernel read-only data: 24576k
 Freeing unused kernel image (text/rodata gap) memory: 2040K
 Freeing unused kernel image (rodata/data gap) memory: 1272K
 Run /init as init process
-clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2b43b7a5d77, max_idle_ns: 440795210108 ns
-clocksource: Switched to clocksource tsc
 ==============================================
   NEXUS Kernel Research Environment
   Linux 5.15.40 - CVE-2022-32250
 ==============================================
 
 /bin/sh: can't access tty; job control turned off
-/ # [6n/bin/sh /nexus-bench-random: fast init done
-guest 500 20 kasan
-=== NEXUS_BENCH_GUEST_START variant=kasan rounds=500 warmup=20 ===
-5.15.40-nexus-kasan
+/ # [6n/random: fast init done
 input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
+bin/sh /nexus-bench-guest 500 20 kasan
+=== NEXUS_BENCH_GUEST_START variant=kasan rounds=500 warmup=20 ===
+NEXUS_BENCH_UNAME 5.15.40-nexus-kasan
+=== NEXUS Netfilter Table Create/Delete Benchmark ===
+[*] Requested cycles: 500 (1000 ops), warmup cycles: 20
 clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
-clocksource:                       'hpet' wd_nsec: 667935430 wd_now: 16767acb wd_last: 127b4a84 mask: ffffffff
-clocksource:                       'tsc' cs_nsec: 667137971 cs_now: 484ae2558 cs_last: 40d53f775 mask: ffffffffffffffff
+clocksource:                       'hpet' wd_nsec: 667803340 wd_now: 38bdec4f wd_last: 34c2efa1 mask: ffffffff
+clocksource:                       'tsc' cs_nsec: 667040705 cs_now: a9cffcb96 cs_last: a292445ab mask: ffffffffffffffff
 clocksource:                       'tsc' is current clocksource.
 tsc: Marking TSC unstable due to clocksource watchdog
 TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
-sched_clock: Marking unstable (3940352770, 1761534553)<-(6121091314, -419196436)
+sched_clock: Marking unstable (9071833822, 4914400659)<-(15280909222, -1294666614)
 clocksource: Not enough CPUs to check clocksource 'tsc'.
 clocksource: Switched to clocksource hpet
-=== NEXUS Netfilter Table Create/Delete Benchmark ===
-[*] Requested cycles: 500 (1000 ops), warmup cycles: 20
 
 --- Results (Table Create/Delete Only) ---
 Requested cycles:              500 (1000 ops)
 Completed cycles:              500 (1000 ops)
-Total elapsed time:            0.384608 seconds
-Mean cycle latency (new+del):  769.22 us
-Mean op latency (per batch):   384.61 us
-Throughput:                    2600.05 ops/sec
-NEXUS_BENCH_PASS netfilter_table_create_delete 500 500 1000 1000 0.384608 769.22 384.61 2600.05
+Total elapsed time:            0.781869 seconds
+Mean cycle latency (new+del):  1563.74 us
+Mean op latency (per batch):   781.87 us
+Throughput:                    1278.99 ops/sec
+NEXUS_BENCH_PASS netfilter_table_create_delete 500 500 1000 1000 0.781869 1563.74 781.87 1278.99
 === NEXUS_BENCH_GUEST_END variant=kasan rc=0 ===
 reboot: Restarting system
 reboot: machine restart

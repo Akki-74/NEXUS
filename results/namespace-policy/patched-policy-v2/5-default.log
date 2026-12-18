@@ -1,4 +1,4 @@
-Linux version 5.15.40-nexus-patched (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:08:59 IST 2026
+Linux version 5.15.40-nexus-patched (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 19:01:50 IST 2026
 Command line: console=ttyS0 nokaslr rdinit=/init panic=1
 x86/fpu: x87 FPU will use FXSAVE
 signal: max sigframe size: 1040
@@ -74,9 +74,9 @@ APIC: Switch to symmetric I/O mode setup
 ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
 tsc: Unable to calibrate against PIT
 tsc: using HPET reference calibration
-tsc: Detected 3004.267 MHz processor
-clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2b4e04a0ca8, max_idle_ns: 440795333161 ns
-Calibrating delay loop (skipped), value calculated using timer frequency.. 6008.53 BogoMIPS (lpj=12017068)
+tsc: Detected 2912.125 MHz processor
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x29fa0145aff, max_idle_ns: 440795278026 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 5824.25 BogoMIPS (lpj=11648500)
 pid_max: default: 32768 minimum: 301
 Mount-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
 Mountpoint-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
@@ -88,8 +88,6 @@ Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitizatio
 Spectre V2 : Mitigation: Retpolines
 Spectre V2 : Spectre v2 / SpectreRSB mitigation: Filling RSB on context switch
 Performance Events: PMU not available due to virtualization, using software events only.
-APIC calibration not consistent with PM-Timer: 101ms instead of 100ms
-APIC delta adjusted to PM-Timer: 6249972 (6327880)
 devtmpfs: initialized
 clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
 futex hash table entries: 256 (order: 0, 6144 bytes, linear)
@@ -137,7 +135,7 @@ Segment Routing with IPv6
 In-situ OAM (IOAM) with IPv6
 sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
 9pnet: Installing 9P2000 support
-sched_clock: Marking stable (2784729500, -24699331)->(6099897259, -3339867090)
+sched_clock: Marking stable (2000151931, 51943665)->(3334578498, -1282482902)
 Freeing unused kernel image (initmem) memory: 936K
 Write protecting the kernel read-only data: 12288k
 Freeing unused kernel image (text/rodata gap) memory: 2040K
@@ -152,21 +150,12 @@ Run /init as init process
 / # [6n/bin/sh /nexus-smokrandom: fast init done
 e default
 input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
-tsc: Refined TSC clocksource calibration: 3000.121 MHz
-clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2b3eb7bf8c9, max_idle_ns: 440795329788 ns
+tsc: Refined TSC clocksource calibration: 2912.859 MHz
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x29fcb679224, max_idle_ns: 440795338470 ns
 clocksource: Switched to clocksource tsc
-clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
-clocksource:                       'hpet' wd_nsec: 511998400 wd_now: 3509824d wd_last: 31fc42ed mask: ffffffff
-clocksource:                       'tsc' cs_nsec: 502970146 cs_now: 7f4d4bf17 cs_last: 79ae3ac2f mask: ffffffffffffffff
-clocksource:                       'tsc' is current clocksource.
-tsc: Marking TSC unstable due to clocksource watchdog
-TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
-sched_clock: Marking unstable (5771274865, -24699370)<-(9086716055, -3339867090)
 NEXUS_POLICY default 1929 1929
 NEXUS_COMPAT default fork_uid65534=ok
-NEXUS_PROBE default 65534 100000 358.84 0
-clocksource: Not enough CPUs to check clocksource 'tsc'.
-clocksource: Switched to clocksource hpet
+NEXUS_PROBE default 65534 100000 416.14 0
 NEXUS_GUEST_PASS default
 reboot: Restarting system
 reboot: machine restart

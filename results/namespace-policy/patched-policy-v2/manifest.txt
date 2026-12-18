@@ -3,11 +3,11 @@ experiment=true
 kernel_provenance=kernel-patched.manifest.txt
 QEMU emulator version 6.2.0 (Debian 1:6.2+dfsg-2ubuntu6.31)
 11.4.0
-qemu-system-x86_64 -accel tcg -smp 1 -m 512M -display none -serial stdio -monitor none -no-reboot -nic none -kernel /mnt/c/Users/akank/Downloads/NEXUS/env/kernel/bzImage-patched -initrd /tmp/nexus-smoke.EKBY8A/guest.cpio.gz -append console=ttyS0\ nokaslr\ rdinit=/init\ panic=1
-2b5b1f1301e706b81dfaa2b1407aeb9697e8ddf4fb91398032d59d7d76eda661  /mnt/c/Users/akank/Downloads/NEXUS/env/kernel/bzImage-patched
+qemu-system-x86_64 -accel tcg -smp 1 -m 512M -display none -serial stdio -monitor none -no-reboot -nic none -kernel /mnt/c/Users/akank/Downloads/NEXUS/env/kernel/bzImage-patched -initrd /tmp/nexus-smoke.GB1yip/guest.cpio.gz -append console=ttyS0\ nokaslr\ rdinit=/init\ panic=1
+ee763b27f87647a182dd443477d003010b198cf16847a99d90c03a01e34ee82f  /mnt/c/Users/akank/Downloads/NEXUS/env/kernel/bzImage-patched
 6099a2d79f223cccf8da9eb5b70447ff90ce4cbcc7e7e8e3b438d32af12f90a4  /mnt/c/Users/akank/Downloads/NEXUS/env/rootfs/initramfs.cpio.gz
-da82d3280c067f443f499584046ef39fc0361c08fddabeb4a3601181e1924ab6  /tmp/nexus-smoke.EKBY8A/guest.cpio.gz
-ca4b0728bd4917b010b1ce65f35c15baaaed864701dae051e5554621339a3f4a  /tmp/nexus-smoke.EKBY8A/stage/nexus-policy-probe
+f0b35eedded93e972845842a4ad92b3359462b485d534b91de05c098cbe1ba9f  /tmp/nexus-smoke.GB1yip/guest.cpio.gz
+ca4b0728bd4917b010b1ce65f35c15baaaed864701dae051e5554621339a3f4a  /tmp/nexus-smoke.GB1yip/stage/nexus-policy-probe
 9ca450df2f854b6618de7daaeb353e82b395d239a94a64a2ccf01aedfd96725b  /mnt/c/Users/akank/Downloads/NEXUS/env/namespace_policy_probe.c
 c6259e38b90ba777b74462544b16cd538be4b14cdb368422601d972d24b1d5c9  /mnt/c/Users/akank/Downloads/NEXUS/env/namespace_policy_guest.sh
-a65fcbbaeabe7afd81bda57abded2bed4eff66cdff65ce8355d744846ce3ddf3  env/test_namespaces.sh
+d97fcd1a4e70373eedcd629d4743a1108979a6de719b2b5e276e2c3f43d3fa9c  env/test_namespaces.sh

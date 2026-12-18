@@ -1,4 +1,4 @@
-Linux version 5.15.40-nexus-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:05:57 IST 2026
+Linux version 5.15.40-nexus-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 18:58:49 IST 2026
 Command line: console=ttyS0 nokaslr rdinit=/init panic=1
 x86/fpu: x87 FPU will use FXSAVE
 signal: max sigframe size: 1040
@@ -12,7 +12,8 @@ BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
 NX (Execute Disable) protection: active
 SMBIOS 2.8 present.
 DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
-tsc: Fast TSC calibration failed
+tsc: Fast TSC calibration using PIT
+tsc: Detected 2912.735 MHz processor
 last_pfn = 0x7ffe0 max_arch_pfn = 0x400000000
 x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
 found SMP MP-table at [mem 0x000f5ba0-0x000f5baf]
@@ -87,11 +88,8 @@ ACPI: Core revision 20210730
 clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
 APIC: Switch to symmetric I/O mode setup
 ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
-tsc: Unable to calibrate against PIT
-tsc: using HPET reference calibration
-tsc: Detected 2965.645 MHz processor
-clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2abf7f7c0a5, max_idle_ns: 440795344095 ns
-Calibrating delay loop (skipped), value calculated using timer frequency.. 5931.29 BogoMIPS (lpj=11862580)
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x29fc4168be1, max_idle_ns: 440795330718 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 5825.47 BogoMIPS (lpj=11650940)
 pid_max: default: 32768 minimum: 301
 Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
 Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
@@ -138,6 +136,9 @@ workingset: timestamp_bits=62 max_order=19 bucket_order=0
 9p: Installing v9fs 9p2000 file system support
 io scheduler mq-deadline registered
 io scheduler kyber registered
+tsc: Refined TSC clocksource calibration: 2913.485 MHz
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x29ff05f8909, max_idle_ns: 440795310605 ns
+clocksource: Switched to clocksource tsc
 Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
 serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
 i8042: PNP: No PS/2 controller found.
@@ -150,46 +151,34 @@ Segment Routing with IPv6
 In-situ OAM (IOAM) with IPv6
 sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
 9pnet: Installing 9P2000 support
-sched_clock: Marking stable (2148142339, -31796986)->(2520562403, -404217050)
+sched_clock: Marking stable (4986244857, 5216405451)->(11592419417, -1389769109)
 Freeing unused kernel image (initmem) memory: 1276K
 Write protecting the kernel read-only data: 24576k
 Freeing unused kernel image (text/rodata gap) memory: 2040K
 Freeing unused kernel image (rodata/data gap) memory: 1272K
 Run /init as init process
-tsc: Refined TSC clocksource calibration: 2968.243 MHz
-clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2ac915a00a7, max_idle_ns: 440795230545 ns
-clocksource: Switched to clocksource tsc
 ==============================================
   NEXUS Kernel Research Environment
   Linux 5.15.40 - CVE-2022-32250
 ==============================================
 
 /bin/sh: can't access tty; job control turned off
-/ # [6n/bin/sh /nexus-bencrandom: fast init done
-h-guest 500 20 kasan
+/ # [6n/bin/sh /nexurandom: fast init done
+s-bench-guest 500 20 kasan
 === NEXUS_BENCH_GUEST_START variant=kasan rounds=500 warmup=20 ===
-5.15.40-nexus-kasan
 input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
-clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
-clocksource:                       'hpet' wd_nsec: 511421700 wd_now: 1c187ee6 wd_last: 190c20cc mask: ffffffff
-clocksource:                       'tsc' cs_nsec: 514354273 cs_now: 4f974f1a8 cs_last: 49e74ea84 mask: ffffffffffffffff
-clocksource:                       'tsc' is current clocksource.
-tsc: Marking TSC unstable due to clocksource watchdog
-TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
-sched_clock: Marking unstable (4277898972, -31836933)<-(4650283162, -404217050)
-clocksource: Not enough CPUs to check clocksource 'tsc'.
-clocksource: Switched to clocksource hpet
+NEXUS_BENCH_UNAME 5.15.40-nexus-kasan
 === NEXUS Netfilter Table Create/Delete Benchmark ===
 [*] Requested cycles: 500 (1000 ops), warmup cycles: 20
 
 --- Results (Table Create/Delete Only) ---
 Requested cycles:              500 (1000 ops)
 Completed cycles:              500 (1000 ops)
-Total elapsed time:            0.352746 seconds
-Mean cycle latency (new+del):  705.49 us
-Mean op latency (per batch):   352.75 us
-Throughput:                    2834.90 ops/sec
-NEXUS_BENCH_PASS netfilter_table_create_delete 500 500 1000 1000 0.352746 705.49 352.75 2834.90
+Total elapsed time:            0.538235 seconds
+Mean cycle latency (new+del):  1076.47 us
+Mean op latency (per batch):   538.24 us
+Throughput:                    1857.92 ops/sec
+NEXUS_BENCH_PASS netfilter_table_create_delete 500 500 1000 1000 0.538235 1076.47 538.24 1857.92
 === NEXUS_BENCH_GUEST_END variant=kasan rc=0 ===
 reboot: Restarting system
 reboot: machine restart

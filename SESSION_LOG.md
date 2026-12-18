@@ -87,20 +87,21 @@
 ## Session 6: 2026-12-17 (Release 1 Verification)
 ### Progress
 - ✅ **Isolated Kernel Builds & Build Provenance (`env/kernel/build_variant.sh`)**:
-  - Replaced shared in-place source mutation (`apply_cve_fix.py`) with isolated `git archive HEAD` builds in `/tmp` ext4, applying [`patches/0002-linux-5.15-netfilter-fix.patch`](patches/0002-linux-5.15-netfilter-fix.patch) (`f692bcffd1f2`, 5.15 stable backport of `520778042ccc`).
-  - Built all four variants (`baseline`, `kasan`, `patched`, `patched-kasan`) with effective `.config` snapshots and SHA256 manifests saved in `env/kernel/manifests/`.
+  - Replaced shared in-place source mutation (`apply_cve_fix.py`) with isolated `/tmp` ext4 builds pinned to `v5.15.40^{commit}` (`ae766496dbd448eea2af4b3be8e2b2172ce38a79`), applying [`patches/0002-linux-5.15-netfilter-fix.patch`](patches/0002-linux-5.15-netfilter-fix.patch) (`f692bcffd1f2`, 5.15 stable backport of `520778042ccc`).
+  - Rebuilt all four variants (`baseline`, `kasan`, `patched`, `patched-kasan`) with effective `.config` snapshots and SHA256 manifests saved in `env/kernel/manifests/`.
 - ✅ **Matched Before/After KASAN Evidence (`env/verify_patch_kasan.sh`)**:
   - Verified identical KASAN VM configurations (`-m 2G`) running `/bin/trigger` on `5.15.40-nexus-kasan` vs `5.15.40-nexus-patched-kasan`.
   - Saved full serial logs, effective `.config`s, and manifest in `results/traces/matched-kasan-comparison/`: unpatched KASAN triggers UAF + `LIST_POISON` (`taint_after=544`), while patched KASAN returns `-95` cleanly (`taint_after=0`, zero warnings).
-- ✅ **Benchmark Correctness & Multi-Run Profiling (`bench/bench_netlink.c`, `bench/run_benchmarks.sh`)**:
+- ✅ **Benchmark Correctness & Multi-Run Profiling (`bench/bench_netlink.c`, `bench/run_benchmarks.sh`, `bench/bench_guest.sh`)**:
   - Added `nft_send_quiet()` in `exploit/common/netlink_helpers.{c,h}` so zero console I/O runs inside the timed interval; fixed non-zero exit codes on invalid arguments or incomplete runs and added requested vs completed cycle tracking.
-  - Executed 5 rotated QEMU boots per variant (20 runs total, 500 cycles + 20 warmup cycles each) in `results/benchmarks/runs/release1-v1/`.
+  - Emitted `NEXUS_BENCH_UNAME $(uname -r)` in `bench_guest.sh` so kernel driver initialization messages on `ttyS0` cannot corrupt the CSV `kernel_release` field.
+  - Executed 5 rotated QEMU boots per variant (20 runs total, 500 cycles + 20 warmup cycles each) in `results/benchmarks/runs/release1-v1/` (medians: `28.91 µs` baseline, `28.17 µs` patched, `577.63 µs` KASAN, `556.83 µs` patched-kasan).
   - Updated `results/benchmarks/benchmark_summary.md` and `kernel_metrics.csv` with per-run data, spread (min–max, IQR), tested-memory labels, and removal of unsupported CPU-cycle claims.
-- ✅ **Shared QEMU Runner & Smoke Test Polish (`env/lib/qemu_runner.sh`, `env/test_namespaces.sh`)**:
-  - Extracted shared QEMU FIFO runner with `/ # ` prompt synchronization and provenance copying; verified clean smoke run in `results/namespace-policy/smoke-release1/`.
+- ✅ **Shared QEMU Runner & Pre-Boot Provenance Verification (`env/lib/qemu_runner.sh`, `env/test_namespaces.sh`)**:
+  - Extracted shared QEMU FIFO runner with `/ # ` prompt synchronization and added `nexus_verify_kernel_provenance()` to verify `image_sha256`, `image_bytes`, and `effective_config_sha256` against `env/kernel/manifests/` before booting QEMU; verified clean smoke run in `results/namespace-policy/smoke-release1/`.
 - ✅ **Milestone 2: Defensive Namespace Policy Experiment (`results/namespace-policy/patched-policy-v2/`)**:
   - Added post-boot `sleep 2` settle delay and `10,000`-call warmup to `env/namespace_policy_guest.sh` and `env/namespace_policy_probe.c` so `ImExPS/2` driver initialization no longer overlaps measurement.
-  - Executed 5 alternating pairs (10 QEMU boots) on `5.15.40-nexus-patched`: `fork`/`waitpid` as UID `65534` succeeded 5/5 in both modes, `unshare(CLONE_NEWUSER|CLONE_NEWNET)` failed 5/5 with `ENOSPC` under `user.max_user_namespaces=0`, and settled `getpid` medians matched (`348.73 ns` default vs `307.44 ns` restricted).
+  - Executed 5 alternating pairs (10 QEMU boots) on `5.15.40-nexus-patched`: `fork`/`waitpid` as UID `65534` succeeded 5/5 in both modes and `unshare(CLONE_NEWUSER|CLONE_NEWNET)` failed 5/5 with `ENOSPC` under `user.max_user_namespaces=0`. Median `getpid` times were `391.84 ns` (default) vs `415.06 ns` (restricted, range `272.86–1,593.49 ns`), leaving timing data too variable under TCG to establish a policy cost.
 
 ---
 

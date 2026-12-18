@@ -20,7 +20,7 @@ Run provenance (QEMU version, command line, initramfs SHA256, trigger SHA256, an
 
 ### Why Userspace Behavior Alone Is Insufficient
 
-On Round 1, both kernels return the exact same `-95 (Operation not supported)` Netlink error for `NEWSETELEM +lookup`. On `5.15.40-nexus-kasan`, however, `nft_expr_init()` allocates a 64-byte expression in `kmalloc-64` and invokes `nft_lookup_init()` before `nft_set_elem_expr_alloc()` checks `NFT_EXPR_STATEFUL` and calls `kfree()`. Because `nft_expr_destroy()` does not unlink `priv->binding` from `s_target->bindings`, Round 2 triggers an immediate KASAN 4-byte read UAF in `nf_tables_bind_set+0x69f/0x960` at `ffff888005f5f870`, and `DELTABLE` hits `LIST_POISON` (`dead000000000122` / `dead000000000100`) in `nft_set_destroy+0x316/0x400`.
+On Round 1, both kernels return the exact same `-95 (Operation not supported)` Netlink error for `NEWSETELEM +lookup`. On `5.15.40-nexus-kasan`, however, `nft_expr_init()` allocates a 64-byte expression in `kmalloc-64` and invokes `nft_lookup_init()` before `nft_set_elem_expr_alloc()` checks `NFT_EXPR_STATEFUL` and calls `kfree()`. Because `nft_expr_destroy()` does not unlink `priv->binding` from `s_target->bindings`, Round 2 triggers an immediate KASAN 4-byte read UAF in `nf_tables_bind_set+0x69f/0x960` at `ffff888005f6b870`, and `DELTABLE` hits `LIST_POISON` (`dead000000000122` / `dead000000000100`) in `nft_set_destroy+0x316/0x400`.
 
 On `5.15.40-nexus-patched-kasan`, moving the `NFT_EXPR_STATEFUL` check into `nft_expr_init()` prior to `kzalloc()` and `nf_tables_newexpr()` rejects the non-stateful expression before any allocation or set binding occurs. All 8 rounds and `DELTABLE nexus` complete with zero KASAN diagnostics, zero kernel warnings, and `taint_after=0`.
 

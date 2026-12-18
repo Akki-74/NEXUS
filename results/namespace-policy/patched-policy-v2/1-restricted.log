@@ -1,4 +1,4 @@
-Linux version 5.15.40-nexus-patched (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:08:59 IST 2026
+Linux version 5.15.40-nexus-patched (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 19:01:50 IST 2026
 Command line: console=ttyS0 nokaslr rdinit=/init panic=1
 x86/fpu: x87 FPU will use FXSAVE
 signal: max sigframe size: 1040
@@ -12,8 +12,6 @@ BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
 NX (Execute Disable) protection: active
 SMBIOS 2.8 present.
 DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
-tsc: Fast TSC calibration using PIT
-tsc: Detected 3000.479 MHz processor
 last_pfn = 0x1ffe0 max_arch_pfn = 0x400000000
 x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
 found SMP MP-table at [mem 0x000f5ba0-0x000f5baf]
@@ -74,8 +72,11 @@ ACPI: Core revision 20210730
 clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
 APIC: Switch to symmetric I/O mode setup
 ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
-clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2b4009a7572, max_idle_ns: 440795270753 ns
-Calibrating delay loop (skipped), value calculated using timer frequency.. 6000.95 BogoMIPS (lpj=12001916)
+tsc: Unable to calibrate against PIT
+tsc: using HPET reference calibration
+tsc: Detected 2909.380 MHz processor
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x29efdffd3ee, max_idle_ns: 440795271764 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 5818.76 BogoMIPS (lpj=11637520)
 pid_max: default: 32768 minimum: 301
 Mount-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
 Mountpoint-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
@@ -134,7 +135,7 @@ Segment Routing with IPv6
 In-situ OAM (IOAM) with IPv6
 sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
 9pnet: Installing 9P2000 support
-sched_clock: Marking stable (1337635270, 2087862941)->(4130244682, -704746471)
+sched_clock: Marking stable (2191665717, 32279128)->(3555981517, -1332036672)
 Freeing unused kernel image (initmem) memory: 936K
 Write protecting the kernel read-only data: 12288k
 Freeing unused kernel image (text/rodata gap) memory: 2040K
@@ -146,15 +147,15 @@ Run /init as init process
 ==============================================
 
 /bin/sh: can't access tty; job control turned off
-/ # [6n/bin/sh /nexus-smoke restrandom: fast init done
-ricted
+/ # [6n/bin/sh /nexus-smokerandom: fast init done
+ restricted
 input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
-tsc: Refined TSC clocksource calibration: 2998.093 MHz
-clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2b373be3467, max_idle_ns: 440795350433 ns
+tsc: Refined TSC clocksource calibration: 2921.318 MHz
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2a1bed308de, max_idle_ns: 440795248742 ns
 clocksource: Switched to clocksource tsc
 NEXUS_POLICY restricted 1929 0
 NEXUS_COMPAT restricted fork_uid65534=ok
-NEXUS_PROBE restricted 65534 100000 268.79 28
+NEXUS_PROBE restricted 65534 100000 415.06 28
 NEXUS_GUEST_PASS restricted
 reboot: Restarting system
 reboot: machine restart

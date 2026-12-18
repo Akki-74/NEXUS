@@ -1,4 +1,4 @@
-Linux version 5.15.40-nexus-patched (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:08:59 IST 2026
+Linux version 5.15.40-nexus-patched (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 19:01:50 IST 2026
 Command line: console=ttyS0 nokaslr rdinit=/init panic=1
 x86/fpu: x87 FPU will use FXSAVE
 signal: max sigframe size: 1040
@@ -13,7 +13,7 @@ NX (Execute Disable) protection: active
 SMBIOS 2.8 present.
 DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
 tsc: Fast TSC calibration using PIT
-tsc: Detected 3011.040 MHz processor
+tsc: Detected 2914.594 MHz processor
 last_pfn = 0x1ffe0 max_arch_pfn = 0x400000000
 x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
 found SMP MP-table at [mem 0x000f5ba0-0x000f5baf]
@@ -74,8 +74,8 @@ ACPI: Core revision 20210730
 clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
 APIC: Switch to symmetric I/O mode setup
 ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
-clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2b67022fc25, max_idle_ns: 440795219743 ns
-Calibrating delay loop (skipped), value calculated using timer frequency.. 6022.08 BogoMIPS (lpj=12044160)
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2a031d8de4a, max_idle_ns: 440795309096 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 5829.18 BogoMIPS (lpj=11658376)
 pid_max: default: 32768 minimum: 301
 Mount-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
 Mountpoint-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
@@ -87,8 +87,6 @@ Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitizatio
 Spectre V2 : Mitigation: Retpolines
 Spectre V2 : Spectre v2 / SpectreRSB mitigation: Filling RSB on context switch
 Performance Events: PMU not available due to virtualization, using software events only.
-APIC calibration not consistent with PM-Timer: 101ms instead of 100ms
-APIC delta adjusted to PM-Timer: 6249809 (6324869)
 devtmpfs: initialized
 clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
 futex hash table entries: 256 (order: 0, 6144 bytes, linear)
@@ -136,7 +134,7 @@ Segment Routing with IPv6
 In-situ OAM (IOAM) with IPv6
 sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
 9pnet: Installing 9P2000 support
-sched_clock: Marking stable (1639499697, 2769384800)->(5413146138, -1004261641)
+sched_clock: Marking stable (2118818866, 3771453843)->(7229029271, -1338756562)
 Freeing unused kernel image (initmem) memory: 936K
 Write protecting the kernel read-only data: 12288k
 Freeing unused kernel image (text/rodata gap) memory: 2040K
@@ -148,23 +146,15 @@ Run /init as init process
 ==============================================
 
 /bin/sh: can't access tty; job control turned off
-/ # [6n/bin/sh /nexus-smoke derandom: fast init done
-fault
+/ # [6n/bin/sh /nexus-smoke random: fast init done
+default
 input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
-clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2b67022fc25, max_idle_ns: 440795219743 ns
+tsc: Refined TSC clocksource calibration: 2922.704 MHz
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2a210ae9bc4, max_idle_ns: 440795304729 ns
 clocksource: Switched to clocksource tsc
-clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
-clocksource:                       'hpet' wd_nsec: 512024910 wd_now: 1d0a2992 wd_last: 19fcdfd7 mask: ffffffff
-clocksource:                       'tsc' cs_nsec: 510381485 cs_now: 58d9cf9fb cs_last: 532039707 mask: ffffffffffffffff
-clocksource:                       'tsc' is current clocksource.
-tsc: Marking TSC unstable due to clocksource watchdog
-TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
-sched_clock: Marking unstable (4177328924, 2769384453)<-(7950993978, -1004261641)
-clocksource: Not enough CPUs to check clocksource 'tsc'.
-clocksource: Switched to clocksource hpet
 NEXUS_POLICY default 1929 1929
 NEXUS_COMPAT default fork_uid65534=ok
-NEXUS_PROBE default 65534 100000 553.98 0
+NEXUS_PROBE default 65534 100000 349.16 0
 NEXUS_GUEST_PASS default
 reboot: Restarting system
 reboot: machine restart

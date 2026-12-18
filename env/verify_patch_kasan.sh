@@ -29,11 +29,14 @@ while (( $# )); do
     esac
 done
 
-nexus_require_tools qemu-system-x86_64 cpio gzip timeout sha256sum awk grep tr
+nexus_require_tools qemu-system-x86_64 cpio gzip timeout sha256sum awk grep tr wc
 
 for f in "$UNPATCHED_KERNEL" "$PATCHED_KERNEL" "$INITRD" "${ENV_DIR}/kasan_compare_guest.sh"; do
     [ -r "$f" ] || { echo "[-] Missing required file: $f" >&2; exit 1; }
 done
+
+nexus_verify_kernel_provenance "$REPO_ROOT" "$UNPATCHED_KERNEL" >/dev/null
+nexus_verify_kernel_provenance "$REPO_ROOT" "$PATCHED_KERNEL" >/dev/null
 
 mkdir -p "$OUTPUT"
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/nexus-kasan-cmp.XXXXXX")"
@@ -46,11 +49,6 @@ nexus_pack_overlay "$INITRD" "${WORK}/stage" "${WORK}/guest.cpio.gz"
 
 UNPATCHED_PROV="$(nexus_copy_kernel_provenance "$REPO_ROOT" "$UNPATCHED_KERNEL" "$OUTPUT" "kernel")"
 PATCHED_PROV="$(nexus_copy_kernel_provenance "$REPO_ROOT" "$PATCHED_KERNEL" "$OUTPUT" "kernel")"
-
-if [ "$UNPATCHED_PROV" = "unavailable" ] || [ "$PATCHED_PROV" = "unavailable" ]; then
-    echo "[-] Missing kernel build manifests or effective .configs in env/kernel/manifests/" >&2
-    exit 1
-fi
 
 echo "[*] Running matched KASAN comparison into ${OUTPUT}..."
 nexus_run_guest "$UNPATCHED_KERNEL" "${WORK}/guest.cpio.gz" "$MEM" "$TIMEOUT_SEC" \

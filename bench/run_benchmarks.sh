@@ -35,7 +35,24 @@ done
 [[ "$ROUNDS" =~ ^[1-9][0-9]*$ ]] || { echo "[-] Invalid --rounds" >&2; exit 2; }
 [[ "$WARMUP" =~ ^[0-9]+$ ]] || { echo "[-] Invalid --warmup" >&2; exit 2; }
 
-nexus_require_tools gcc make qemu-system-x86_64 cpio gzip timeout sha256sum awk python3 tr
+nexus_require_tools gcc make qemu-system-x86_64 cpio gzip timeout sha256sum awk python3 tr wc
+
+read -r -a VAR_ARR <<< "$VARIANTS"
+[ "${#VAR_ARR[@]}" -ge 1 ] || { echo "[-] Empty --variants list" >&2; exit 2; }
+
+declare -A KERNEL_PATHS
+declare -A KERNEL_MEMS
+for v in "${VAR_ARR[@]}"; do
+    kpath="${ENV_DIR}/kernel/bzImage-${v}"
+    [ -r "$kpath" ] || { echo "[-] Missing kernel image: $kpath" >&2; exit 1; }
+    nexus_verify_kernel_provenance "$REPO_ROOT" "$kpath" >/dev/null
+    KERNEL_PATHS[$v]="$kpath"
+    if [[ "$v" == *kasan* ]]; then
+        KERNEL_MEMS[$v]="2G"
+    else
+        KERNEL_MEMS[$v]="512M"
+    fi
+done
 
 if [ -z "$OUTPUT" ]; then
     mkdir -p "${REPO_ROOT}/results/benchmarks/runs"
@@ -60,25 +77,8 @@ tr -d '\r' < "${BENCH_DIR}/bench_guest.sh" > "${WORK}/stage/nexus-bench-guest"
 chmod +x "${WORK}/stage/nexus-bench-guest"
 nexus_pack_overlay "$INITRD" "${WORK}/stage" "${WORK}/guest.cpio.gz"
 
-read -r -a VAR_ARR <<< "$VARIANTS"
-[ "${#VAR_ARR[@]}" -ge 1 ] || { echo "[-] Empty --variants list" >&2; exit 2; }
-
-declare -A KERNEL_PATHS
-declare -A KERNEL_MEMS
 for v in "${VAR_ARR[@]}"; do
-    kpath="${ENV_DIR}/kernel/bzImage-${v}"
-    [ -r "$kpath" ] || { echo "[-] Missing kernel image: $kpath" >&2; exit 1; }
-    prov="$(nexus_copy_kernel_provenance "$REPO_ROOT" "$kpath" "$OUTPUT" "kernel")"
-    [ "$prov" != "unavailable" ] || {
-        echo "[-] Missing kernel build manifest for '${v}' in env/kernel/manifests/" >&2
-        exit 1
-    }
-    KERNEL_PATHS[$v]="$kpath"
-    if [[ "$v" == *kasan* ]]; then
-        KERNEL_MEMS[$v]="2G"
-    else
-        KERNEL_MEMS[$v]="512M"
-    fi
+    nexus_copy_kernel_provenance "$REPO_ROOT" "${KERNEL_PATHS[$v]}" "$OUTPUT" "kernel" >/dev/null
 done
 
 echo 'run,variant,kernel_release,mem_setting,requested_cycles,completed_cycles,requested_ops,completed_ops,elapsed_sec,avg_cycle_us,avg_op_us,ops_per_sec' > "${OUTPUT}/samples.csv"
@@ -104,7 +104,8 @@ run_one() {
     fi
 
     local krel
-    krel="$(awk '/^=== NEXUS_BENCH_GUEST_START/{getline; print; exit}' "$log")"
+    krel="$(awk '$1=="NEXUS_BENCH_UNAME" && NF==2 {print $2; exit}' "$log")"
+    [ -n "$krel" ] || { echo "[-] Missing NEXUS_BENCH_UNAME marker in ${log}" >&2; exit 1; }
     awk -v r="$run_idx" -v v="$v" -v krel="$krel" -v mem="$mem" -v req_c="$ROUNDS" 'BEGIN{OFS=","}
         $1=="NEXUS_BENCH_PASS" && $2=="netfilter_table_create_delete" && NF==10 {
             if ($3 != req_c || $4 != req_c || $5 != $6) exit 2;

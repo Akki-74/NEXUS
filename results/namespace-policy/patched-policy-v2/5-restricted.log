@@ -1,4 +1,4 @@
-Linux version 5.15.40-nexus-patched (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:08:59 IST 2026
+Linux version 5.15.40-nexus-patched (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 19:01:50 IST 2026
 Command line: console=ttyS0 nokaslr rdinit=/init panic=1
 x86/fpu: x87 FPU will use FXSAVE
 signal: max sigframe size: 1040
@@ -12,8 +12,7 @@ BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
 NX (Execute Disable) protection: active
 SMBIOS 2.8 present.
 DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
-tsc: Fast TSC calibration using PIT
-tsc: Detected 2939.116 MHz processor
+tsc: Fast TSC calibration failed
 last_pfn = 0x1ffe0 max_arch_pfn = 0x400000000
 x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
 found SMP MP-table at [mem 0x000f5ba0-0x000f5baf]
@@ -74,8 +73,11 @@ ACPI: Core revision 20210730
 clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
 APIC: Switch to symmetric I/O mode setup
 ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
-clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2a5d9ad6fc8, max_idle_ns: 440795314686 ns
-Calibrating delay loop (skipped), value calculated using timer frequency.. 5878.23 BogoMIPS (lpj=11756464)
+tsc: Unable to calibrate against PIT
+tsc: using HPET reference calibration
+tsc: Detected 2907.595 MHz processor
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x29e94a043ab, max_idle_ns: 440795333584 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 5815.19 BogoMIPS (lpj=11630380)
 pid_max: default: 32768 minimum: 301
 Mount-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
 Mountpoint-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
@@ -87,8 +89,6 @@ Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitizatio
 Spectre V2 : Mitigation: Retpolines
 Spectre V2 : Spectre v2 / SpectreRSB mitigation: Filling RSB on context switch
 Performance Events: PMU not available due to virtualization, using software events only.
-APIC calibration not consistent with PM-Timer: 98ms instead of 100ms
-APIC delta adjusted to PM-Timer: 6249988 (6146100)
 devtmpfs: initialized
 clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
 futex hash table entries: 256 (order: 0, 6144 bytes, linear)
@@ -136,7 +136,7 @@ Segment Routing with IPv6
 In-situ OAM (IOAM) with IPv6
 sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
 9pnet: Installing 9P2000 support
-sched_clock: Marking stable (2419215011, 5051430569)->(9343583876, -1872938296)
+sched_clock: Marking stable (1907537990, 34214943)->(3167059430, -1225306497)
 Freeing unused kernel image (initmem) memory: 936K
 Write protecting the kernel read-only data: 12288k
 Freeing unused kernel image (text/rodata gap) memory: 2040K
@@ -148,23 +148,15 @@ Run /init as init process
 ==============================================
 
 /bin/sh: can't access tty; job control turned off
-/ # [6n/bin/sh /nexus-smoke random: fast init done
-restricted
+/ # [6n/bin/sh /nexus-smokerandom: fast init done
+ restricted
 input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
-clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2a5d9ad6fc8, max_idle_ns: 440795314686 ns
+tsc: Refined TSC clocksource calibration: 2916.551 MHz
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2a0a568d8f7, max_idle_ns: 440795320027 ns
 clocksource: Switched to clocksource tsc
-clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
-clocksource:                       'hpet' wd_nsec: 512038730 wd_now: 2a4170e6 wd_last: 273421c5 mask: ffffffff
-clocksource:                       'tsc' cs_nsec: 533233971 cs_now: 88beea156 cs_last: 82e847f54 mask: ffffffffffffffff
-clocksource:                       'tsc' is current clocksource.
-tsc: Marking TSC unstable due to clocksource watchdog
-TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
-sched_clock: Marking unstable (5661631453, 5051438028)<-(12586010724, -1872938296)
 NEXUS_POLICY restricted 1929 0
 NEXUS_COMPAT restricted fork_uid65534=ok
-clocksource: Not enough CPUs to check clocksource 'tsc'.
-clocksource: Switched to clocksource hpet
-NEXUS_PROBE restricted 65534 100000 1496.03 28
+NEXUS_PROBE restricted 65534 100000 283.63 28
 NEXUS_GUEST_PASS restricted
 reboot: Restarting system
 reboot: machine restart

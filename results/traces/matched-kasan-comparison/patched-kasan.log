@@ -1,4 +1,4 @@
-Linux version 5.15.40-nexus-patched-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:11:00 IST 2026
+Linux version 5.15.40-nexus-patched-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 19:03:37 IST 2026
 Command line: console=ttyS0 nokaslr rdinit=/init panic=1
 x86/fpu: x87 FPU will use FXSAVE
 signal: max sigframe size: 1040
@@ -13,7 +13,7 @@ NX (Execute Disable) protection: active
 SMBIOS 2.8 present.
 DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
 tsc: Fast TSC calibration using PIT
-tsc: Detected 2965.605 MHz processor
+tsc: Detected 2916.840 MHz processor
 last_pfn = 0x7ffe0 max_arch_pfn = 0x400000000
 x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
 found SMP MP-table at [mem 0x000f5ba0-0x000f5baf]
@@ -88,8 +88,8 @@ ACPI: Core revision 20210730
 clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
 APIC: Switch to symmetric I/O mode setup
 ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
-clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2abf5990230, max_idle_ns: 440795243139 ns
-Calibrating delay loop (skipped), value calculated using timer frequency.. 5931.21 BogoMIPS (lpj=11862420)
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2a0b66da0b0, max_idle_ns: 440795228501 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 5833.68 BogoMIPS (lpj=11667360)
 pid_max: default: 32768 minimum: 301
 Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
 Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
@@ -101,8 +101,6 @@ Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitizatio
 Spectre V2 : Mitigation: Retpolines
 Spectre V2 : Spectre v2 / SpectreRSB mitigation: Filling RSB on context switch
 Performance Events: PMU not available due to virtualization, using software events only.
-APIC calibration not consistent with PM-Timer: 98ms instead of 100ms
-APIC delta adjusted to PM-Timer: 6250008 (6185248)
 devtmpfs: initialized
 clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
 futex hash table entries: 256 (order: 0, 6144 bytes, linear)
@@ -138,6 +136,9 @@ workingset: timestamp_bits=62 max_order=19 bucket_order=0
 9p: Installing v9fs 9p2000 file system support
 io scheduler mq-deadline registered
 io scheduler kyber registered
+tsc: Refined TSC clocksource calibration: 2918.292 MHz
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2a10c2a84cf, max_idle_ns: 440795256455 ns
+clocksource: Switched to clocksource tsc
 Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
 serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
 i8042: PNP: No PS/2 controller found.
@@ -150,25 +151,24 @@ Segment Routing with IPv6
 In-situ OAM (IOAM) with IPv6
 sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
 9pnet: Installing 9P2000 support
-sched_clock: Marking stable (2702355824, 1689525801)->(4799962831, -408081206)
+sched_clock: Marking stable (4782913111, 4942663491)->(11107661311, -1382084709)
 Freeing unused kernel image (initmem) memory: 1276K
 Write protecting the kernel read-only data: 24576k
 Freeing unused kernel image (text/rodata gap) memory: 2040K
 Freeing unused kernel image (rodata/data gap) memory: 1264K
 Run /init as init process
-clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2abf5990230, max_idle_ns: 440795243139 ns
-clocksource: Switched to clocksource tsc
 ==============================================
   NEXUS Kernel Research Environment
   Linux 5.15.40 - CVE-2022-32250
 ==============================================
 
 /bin/sh: can't access tty; job control turned off
-/ # [6n/bin/sh /nexus-kasan-crandom: fast init done
-ompare patched-kasan
+/ # [6n/bin/sh /random: fast init done
+nexus-kasan-compare patched-kasan
+input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
 === NEXUS_COMPARE_START patched-kasan ===
-Linux (none) 5.15.40-nexus-patched-kasan #1 Thu Dec 17 04:11:00 IST 2026 x86_64 GNU/Linux
-Linux version 5.15.40-nexus-patched-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:11:00 IST 2026
+Linux (none) 5.15.40-nexus-patched-kasan #1 Thu Dec 17 19:03:37 IST 2026 x86_64 GNU/Linux
+Linux version 5.15.40-nexus-patched-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 19:03:37 IST 2026
 === CVE-2022-32250 :: nf_tables set-expression UAF trigger ===
     target: bzImage-kasan (Linux 5.15.40)
 
@@ -187,7 +187,6 @@ Linux version 5.15.40-nexus-patched-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubun
     walks set->bindings and touches the freed nft_expr.
 
 --- round 1/8 ---
-input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
 [!] NEWSETELEM +lookup (elem variant)              -> -95 (Operation not supported)
     [ok] elem variant: -EOPNOTSUPP -> dangling binding left behind
 netlink: 'trigger': attribute type 16 has an invalid length.
@@ -230,18 +229,9 @@ netlink: 'trigger': attribute type 16 has an invalid length.
     [?] set variant: unexpected -17 (File exists)
 
 --- round 7/8 ---
-[!] NEWSETELEM +lookup (elem variant)              -> -95 (Operation not supported)clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
-clocksource:                       'hpet' wd_nsec: 1192610840 wd_now: 19133f25 wd_last: 11f77789 mask: ffffffff
-clocksource:                       'tsc' cs_nsec: 1204872111 cs_now: 4c4d5ad59 cs_last: 3efdb5bba mask: ffffffffffffffff
-clocksource:                       'tsc' is current clocksource.
-tsc: Marking TSC unstable due to clocksource watchdog
-
-TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
-sched_clock: Marking unstable (4441417208, 1689525801)<-(6539032027, -408081206)
+[!] NEWSETELEM +lookup (elem variant)              -> -95 (Operation not supported)
     [ok] elem variant: -EOPNOTSUPP -> dangling binding left behind
 netlink: 'trigger': attribute type 16 has an invalid length.
-clocksource: Not enough CPUs to check clocksource 'tsc'.
-clocksource: Switched to clocksource hpet
 [!] NEWSET +lookup (set variant)                   -> -17 (File exists)
     [?] set variant: unexpected -17 (File exists)
 
@@ -258,7 +248,7 @@ netlink: 'trigger': attribute type 16 has an invalid length.
 [*] 8/16 attempts returned -EOPNOTSUPP (expected)
 
 [*] checking dmesg for a KASAN report...
-Linux version 5.15.40-nexus-patched-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:11:00 IST 2026
+Linux version 5.15.40-nexus-patched-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 19:03:37 IST 2026
 Command line: console=ttyS0 nokaslr rdinit=/init panic=1
 x86/fpu: x87 FPU will use FXSAVE
 signal: max sigframe size: 1040
@@ -273,7 +263,7 @@ NX (Execute Disable) protection: active
 SMBIOS 2.8 present.
 DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
 tsc: Fast TSC calibration using PIT
-tsc: Detected 2965.605 MHz processor
+tsc: Detected 2916.840 MHz processor
 e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
 e820: remove [mem 0x000a0000-0x000fffff] usable
 last_pfn = 0x7ffe0 max_arch_pfn = 0x400000000
@@ -295,7 +285,16 @@ IOAPIC[0]: apic_id 0, version 32, address 0xfec00000, GSI 0-23
 ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
 ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
 ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
-ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+ACPI:clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
+clocksource:                       'hpet' wd_nsec: 3610452860 wd_now: 4a2f8469 wd_last: 34aa6743 mask: ffffffff
+clocksource:                       'tsc' cs_nsec: 3603055741 cs_now: c894fe333 cs_last: a16954213 mask: ffffffffffffffff
+clocksource:                       'tsc' is current clocksource.
+tsc: Marking TSC unstable due to clocksource watchdog
+TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
+sched_clock: Marking unstable (11918970344, 4942663665)<-(18243727127, -1382084709)
+clocksource: Not enough CPUs to check clocksource 'tsc'.
+clocksource: Switched to clocksource hpet
+ INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
 ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
 ACPI: Using ACPI (MADT) for SMP configuration information
 ACPI: HPET id: 0x8086a201 base: 0xfed00000
@@ -319,7 +318,7 @@ Memory: 1748756K/2096632K available (18439K kernel code, 3297K rwdata, 2832K rod
 ** If you see this message and you are not debugging    **
 === NEXUS_TRIGGER_EXIT patched-kasan rc=0 taint_before=0 taint_after=0 ===
 === NEXUS_DMESG_BEGIN patched-kasan ===
-Linux version 5.15.40-nexus-patched-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:11:00 IST 2026
+Linux version 5.15.40-nexus-patched-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 19:03:37 IST 2026
 Command line: console=ttyS0 nokaslr rdinit=/init panic=1
 x86/fpu: x87 FPU will use FXSAVE
 signal: max sigframe size: 1040
@@ -334,7 +333,7 @@ NX (Execute Disable) protection: active
 SMBIOS 2.8 present.
 DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
 tsc: Fast TSC calibration using PIT
-tsc: Detected 2965.605 MHz processor
+tsc: Detected 2916.840 MHz processor
 e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
 e820: remove [mem 0x000a0000-0x000fffff] usable
 last_pfn = 0x7ffe0 max_arch_pfn = 0x400000000
@@ -413,8 +412,8 @@ ACPI: Core revision 20210730
 clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
 APIC: Switch to symmetric I/O mode setup
 ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
-clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2abf5990230, max_idle_ns: 440795243139 ns
-Calibrating delay loop (skipped), value calculated using timer frequency.. 5931.21 BogoMIPS (lpj=11862420)
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2a0b66da0b0, max_idle_ns: 440795228501 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 5833.68 BogoMIPS (lpj=11667360)
 pid_max: default: 32768 minimum: 301
 Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
 Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
@@ -426,8 +425,6 @@ Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitizatio
 Spectre V2 : Mitigation: Retpolines
 Spectre V2 : Spectre v2 / SpectreRSB mitigation: Filling RSB on context switch
 Performance Events: PMU not available due to virtualization, using software events only.
-APIC calibration not consistent with PM-Timer: 98ms instead of 100ms
-APIC delta adjusted to PM-Timer: 6250008 (6185248)
 devtmpfs: initialized
 clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
 futex hash table entries: 256 (order: 0, 6144 bytes, linear)
@@ -463,6 +460,9 @@ workingset: timestamp_bits=62 max_order=19 bucket_order=0
 9p: Installing v9fs 9p2000 file system support
 io scheduler mq-deadline registered
 io scheduler kyber registered
+tsc: Refined TSC clocksource calibration: 2918.292 MHz
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2a10c2a84cf, max_idle_ns: 440795256455 ns
+clocksource: Switched to clocksource tsc
 Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
 serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
 i8042: PNP: No PS/2 controller found.
@@ -475,7 +475,7 @@ Segment Routing with IPv6
 In-situ OAM (IOAM) with IPv6
 sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
 9pnet: Installing 9P2000 support
-sched_clock: Marking stable (2702355824, 1689525801)->(4799962831, -408081206)
+sched_clock: Marking stable (4782913111, 4942663491)->(11107661311, -1382084709)
 Freeing unused kernel image (initmem) memory: 1276K
 Write protecting the kernel read-only data: 24576k
 Freeing unused kernel image (text/rodata gap) memory: 2040K
@@ -486,8 +486,6 @@ Run /init as init process
   with environment:
     HOME=/
     TERM=linux
-clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2abf5990230, max_idle_ns: 440795243139 ns
-clocksource: Switched to clocksource tsc
 random: fast init done
 input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
 netlink: 'trigger': attribute type 16 has an invalid length.
@@ -496,17 +494,17 @@ netlink: 'trigger': attribute type 16 has an invalid length.
 netlink: 'trigger': attribute type 16 has an invalid length.
 netlink: 'trigger': attribute type 16 has an invalid length.
 netlink: 'trigger': attribute type 16 has an invalid length.
+netlink: 'trigger': attribute type 16 has an invalid length.
+netlink: 'trigger': attribute type 16 has an invalid length.
 clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
-clocksource:                       'hpet' wd_nsec: 1192610840 wd_now: 19133f25 wd_last: 11f77789 mask: ffffffff
-clocksource:                       'tsc' cs_nsec: 1204872111 cs_now: 4c4d5ad59 cs_last: 3efdb5bba mask: ffffffffffffffff
+clocksource:                       'hpet' wd_nsec: 3610452860 wd_now: 4a2f8469 wd_last: 34aa6743 mask: ffffffff
+clocksource:                       'tsc' cs_nsec: 3603055741 cs_now: c894fe333 cs_last: a16954213 mask: ffffffffffffffff
 clocksource:                       'tsc' is current clocksource.
 tsc: Marking TSC unstable due to clocksource watchdog
 TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
-sched_clock: Marking unstable (4441417208, 1689525801)<-(6539032027, -408081206)
-netlink: 'trigger': attribute type 16 has an invalid length.
+sched_clock: Marking unstable (11918970344, 4942663665)<-(18243727127, -1382084709)
 clocksource: Not enough CPUs to check clocksource 'tsc'.
 clocksource: Switched to clocksource hpet
-netlink: 'trigger': attribute type 16 has an invalid length.
 === NEXUS_DMESG_END patched-kasan ===
 NEXUS_COMPARE_DONE patched-kasan rc=0 taint_after=0
 reboot: Restarting system

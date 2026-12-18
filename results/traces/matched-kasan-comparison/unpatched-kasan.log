@@ -1,4 +1,4 @@
-Linux version 5.15.40-nexus-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:05:57 IST 2026
+Linux version 5.15.40-nexus-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 18:58:49 IST 2026
 Command line: console=ttyS0 nokaslr rdinit=/init panic=1
 x86/fpu: x87 FPU will use FXSAVE
 signal: max sigframe size: 1040
@@ -12,8 +12,6 @@ BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
 NX (Execute Disable) protection: active
 SMBIOS 2.8 present.
 DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
-tsc: Fast TSC calibration using PIT
-tsc: Detected 3019.314 MHz processor
 last_pfn = 0x7ffe0 max_arch_pfn = 0x400000000
 x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
 found SMP MP-table at [mem 0x000f5ba0-0x000f5baf]
@@ -88,8 +86,11 @@ ACPI: Core revision 20210730
 clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
 APIC: Switch to symmetric I/O mode setup
 ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
-clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2b858a84864, max_idle_ns: 440795285637 ns
-Calibrating delay loop (skipped), value calculated using timer frequency.. 6038.62 BogoMIPS (lpj=12077256)
+tsc: Unable to calibrate against PIT
+tsc: using HPET reference calibration
+tsc: Detected 2922.501 MHz processor
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2a204af7bfe, max_idle_ns: 440795287623 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 5845.00 BogoMIPS (lpj=11690004)
 pid_max: default: 32768 minimum: 301
 Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
 Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
@@ -136,6 +137,9 @@ workingset: timestamp_bits=62 max_order=19 bucket_order=0
 9p: Installing v9fs 9p2000 file system support
 io scheduler mq-deadline registered
 io scheduler kyber registered
+tsc: Refined TSC clocksource calibration: 2933.674 MHz
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2a4985d4624, max_idle_ns: 440795281708 ns
+clocksource: Switched to clocksource tsc
 Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
 serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
 i8042: PNP: No PS/2 controller found.
@@ -148,11 +152,8 @@ Segment Routing with IPv6
 In-situ OAM (IOAM) with IPv6
 sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
 9pnet: Installing 9P2000 support
-sched_clock: Marking stable (2767204319, 1879358546)->(5080236711, -433673846)
+sched_clock: Marking stable (4134860214, 5967933)->(5428773758, -1287945611)
 Freeing unused kernel image (initmem) memory: 1276K
-tsc: Refined TSC clocksource calibration: 3001.589 MHz
-clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2b442296394, max_idle_ns: 440795353799 ns
-clocksource: Switched to clocksource tsc
 Write protecting the kernel read-only data: 24576k
 Freeing unused kernel image (text/rodata gap) memory: 2040K
 Freeing unused kernel image (rodata/data gap) memory: 1272K
@@ -163,15 +164,15 @@ Run /init as init process
 ==============================================
 
 /bin/sh: can't access tty; job control turned off
-/ # [6n/bin/sh /nexus-krandom: fast init done
-asan-compare unpatched-kasan
+/ # [6n/bin/shrandom: fast init done
+ /nexus-kasan-compare unpatched-kasan
 === NEXUS_COMPARE_START unpatched-kasan ===
-Linux (none) 5.15.40-nexus-kasan #1 Thu Dec 17 04:05:57 IST 2026 x86_64 GNU/Linux
-Linux version 5.15.40-nexus-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:05:57 IST 2026
+Linux (none) 5.15.40-nexus-kasan #1 Thu Dec 17 18:58:49 IST 2026 x86_64 GNU/Linux
+Linux version 5.15.40-nexus-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 18:58:49 IST 2026
+input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
 === CVE-2022-32250 :: nf_tables set-expression UAF trigger ===
     target: bzImage-kasan (Linux 5.15.40)
 
-input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
 [+] unshared into fresh user+net namespace
 [*] uid=0 euid=0 gid=0
 [*] uid_map                         0          0          1
@@ -196,7 +197,7 @@ netlink: 'trigger': attribute type 16 has an invalid length.
 --- round 2/8 ---
 ==================================================================
 BUG: KASAN: use-after-free in nf_tables_bind_set+0x69f/0x960
-Read of size 4 at addr ffff888005f5f870 by task trigger/30
+Read of size 4 at addr ffff888005f6b870 by task trigger/30
 
 CPU: 0 PID: 30 Comm: trigger Not tainted 5.15.40-nexus-kasan #1
 Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
@@ -264,7 +265,7 @@ Call Trace:
  ? __fget_light+0x56/0x520
  __sys_sendto+0x2ac/0x2f0
  ? __x64_sys_getpeername+0xb0/0xb0
- ? __rseq_handle_notify_resume+0x5c0/0x980
+ ? timekeeping_update+0x233/0x660
  ? vfs_write+0x2c9/0x7a0
  ? ksys_write+0xed/0x1c0
  ? __x64_sys_read+0xb0/0xb0
@@ -275,11 +276,11 @@ Call Trace:
  entry_SYSCALL_64_after_hwframe+0x44/0xae
 RIP: 0033:0x44d77a
 Code: d8 64 89 02 48 c7 c0 ff ff ff ff eb b9 0f 1f 00 f3 0f 1e fa 41 89 ca 64 8b 04 25 18 00 00 00 85 c0 75 15 b8 2c 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 7e c3 0f 1f 44 00 00 41 54 48 83 ec 30 44 89
-RSP: 002b:00007ffe5788b9e8 EFLAGS: 00000246 ORIG_RAX: 000000000000002c
-RAX: ffffffffffffffda RBX: 00007ffe5788ba50 RCX: 000000000044d77a
-RDX: 00000000000000a0 RSI: 00007ffe5788ba50 RDI: 0000000000000003
-RBP: 0000000000000003 R08: 00007ffe5788b9fc R09: 000000000000000c
-R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffe5788b9fc
+RSP: 002b:00007fff90fb6c18 EFLAGS: 00000246 ORIG_RAX: 000000000000002c
+RAX: ffffffffffffffda RBX: 00007fff90fb6c80 RCX: 000000000044d77a
+RDX: 00000000000000a0 RSI: 00007fff90fb6c80 RDI: 0000000000000003
+RBP: 0000000000000003 R08: 00007fff90fb6c2c R09: 000000000000000c
+R10: 0000000000000000 R11: 0000000000000246 R12: 00007fff90fb6c2c
 R13: 0000000000000000 R14: 000000000049c0d8 R15: 0000000000000001
  </TASK>
 
@@ -317,24 +318,24 @@ Freed by task 30:
  do_syscall_64+0x43/0x90
  entry_SYSCALL_64_after_hwframe+0x44/0xae
 
-The buggy address belongs to the object at ffff888005f5f840
+The buggy address belongs to the object at ffff888005f6b840
  which belongs to the cache kmalloc-64 of size 64
 The buggy address is located 48 bytes inside of
- 64-byte region [ffff888005f5f840, ffff888005f5f880)
+ 64-byte region [ffff888005f6b840, ffff888005f6b880)
 The buggy address belongs to the page:
-page:ffffea000017d7c0 refcount:1 mapcount:0 mapping:0000000000000000 index:0xffff888005f5fc40 pfn:0x5f5f
+page:ffffea000017dac0 refcount:1 mapcount:0 mapping:0000000000000000 index:0xffff888005f6bc40 pfn:0x5f6b
 flags: 0x4000000000000200(slab|zone=1)
 raw: 4000000000000200 ffff888003440a48 ffff888003440a48 ffff888003442cc0
-raw: ffff888005f5fc40 0000000000080006 00000001ffffffff 0000000000000000
+raw: ffff888005f6bc40 0000000000080006 00000001ffffffff 0000000000000000
 page dumped because: kasan: bad access detected
 
 Memory state around the buggy address:
- ffff888005f5f700: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
- ffff888005f5f780: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
->ffff888005f5f800: fc fc fc fc fc fc fc fc fa fb fb fb fb fb fb fb
+ ffff888005f6b700: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff888005f6b780: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+>ffff888005f6b800: fc fc fc fc fc fc fc fc fa fb fb fb fb fb fb fb
                                                              ^
- ffff888005f5f880: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
- ffff888005f5f900: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff888005f6b880: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff888005f6b900: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
 ==================================================================
 Disabling lock debugging due to kernel taint
 [!] NEWSETELEM +lookup (elem variant)              -> -95 (Operation not supported)
@@ -358,19 +359,10 @@ netlink: 'trigger': attribute type 16 has an invalid length.
     [?] set variant: unexpected -17 (File exists)
 
 --- round 5/8 ---
-[!] NEWSETELEM +lookup (elem variant)              -> -95 (Operation not supported)clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
-clocksource:                       'hpet' wd_nsec: 2714063240 wd_now: 233d18fe wd_last: 130fc40a mask: ffffffff
-clocksource:                       'tsc' cs_nsec: 2716712517 cs_now: 62d908cad cs_last: 447857457 mask: ffffffffffffffff
-clocksource:                       'tsc' is current clocksource.
-tsc: Marking TSC unstable due to clocksource watchdog
-
-TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
-sched_clock: Marking unstable (6086123947, 1879358546)<-(8399557459, -433673846)
+[!] NEWSETELEM +lookup (elem variant)              -> -95 (Operation not supported)
     [ok] elem variant: -EOPNOTSUPP -> dangling binding left behind
 netlink: 'trigger': attribute type 16 has an invalid length.
 [!] NEWSET +lookup (set variant)                   -> -17 (File exists)
-clocksource: Not enough CPUs to check clocksource 'tsc'.
-clocksource: Switched to clocksource hpet
     [?] set variant: unexpected -17 (File exists)
 
 --- round 6/8 ---
@@ -404,16 +396,16 @@ RIP: 0010:nft_set_destroy+0x316/0x400
 Code: 03 80 3c 02 00 0f 85 fc 00 00 00 48 8b 7d 30 e8 00 93 77 ff 48 89 ef 48 83 c4 20 5b 5d 41 5c 41 5d 41 5e 41 5f e9 ba bc 6c ff <0f> 0b 48 83 c4 20 5b 5d 41 5c 41 5d 41 5e 41 5f c3 48 8b 7c 24 10
 RSP: 0018:ffff888003e7fcc8 EFLAGS: 00000202
 RAX: 0000000000000008 RBX: ffff888003e7fd58 RCX: ffffffff81108640
-RDX: 0000000000000000 RSI: ffff888005f2d400 RDI: ffff888005f2d464
-RBP: ffff888005f2d400 R08: 0000000000000000 R09: ffffffff82b2970b
+RDX: 0000000000000000 RSI: ffff888005f29400 RDI: ffff888005f29464
+RBP: ffff888005f29400 R08: 0000000000000000 R09: ffffffff82b2970b
 R10: fffffbfff05652e1 R11: 0000000000000001 R12: dead000000000122
-R13: dead000000000100 R14: ffff888005f69720 R15: dffffc0000000000
+R13: dead000000000100 R14: ffff888005f7b560 R15: dffffc0000000000
 FS:  0000000000000000(0000) GS:ffffffff82871000(0000) knlGS:0000000000000000
 CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007ffe578899d8 CR3: 0000000005f10000 CR4: 00000000000006f0
+CR2: 00007fff90fb4c08 CR3: 0000000005f12000 CR4: 00000000000006f0
 Call Trace:
  <TASK>
- ? process_one_work+0x720/0x1370
+ ? enqueue_timer+0x165/0x300
  nf_tables_trans_destroy_work+0x5bb/0x780
  ? nf_tables_destroy_set+0xa0/0xa0
  ? read_word_at_a_time+0xe/0x20
@@ -425,38 +417,47 @@ Call Trace:
  ? set_kthread_struct+0x100/0x100
  ret_from_fork+0x22/0x30
  </TASK>
----[ end trace 2f43b66f8d5be987 ]---
+---[ end trace ed5f0765399517db ]---
 [+] DELTABLE nexus                                 -> OK
 
 [*] 8/16 attempts returned -EOPNOTSUPP (expected)
 
 [*] checking dmesg for a KASAN report...
+clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
+clocksource:                       'hpet' wd_nsec: 8143839050 wd_now: 5fabb259 wd_last: 2f212f38 mask: ffffffff
+clocksource:                       'tsc' cs_nsec: 8135327788 cs_now: ecb02a79f cs_last: 93c76476a mask: ffffffffffffffff
+clocksource:                       'tsc' is current clocksource.
+tsc: Marking TSC unstable due to clocksource watchdog
+TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
+sched_clock: Marking unstable (14807383686, 5974784)<-(16101351151, -1287945611)
+clocksource: Not enough CPUs to check clocksource 'tsc'.
+clocksource: Switched to clocksource hpet
+ entry_SYSCALL_64_after_hwframe+0x44/0xae
+
+The buggy address belongs to the object at ffff888005f6b840
+ which belongs to the cache kmalloc-64 of size 64
+The buggy address is located 48 bytes inside of
+ 64-byte region [ffff888005f6b840, ffff888005f6b880)
+The buggy address belongs to the page:
+page:ffffea000017dac0 refcount:1 mapcount:0 mapping:0000000000000000 index:0xffff888005f6bc40 pfn:0x5f6b
+flags: 0x4000000000000200(slab|zone=1)
 raw: 4000000000000200 ffff888003440a48 ffff888003440a48 ffff888003442cc0
-raw: ffff888005f5fc40 0000000000080006 00000001ffffffff 0000000000000000
+raw: ffff888005f6bc40 0000000000080006 00000001ffffffff 0000000000000000
 page dumped because: kasan: bad access detected
 
 Memory state around the buggy address:
- ffff888005f5f700: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
- ffff888005f5f780: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
->ffff888005f5f800: fc fc fc fc fc fc fc fc fa fb fb fb fb fb fb fb
+ ffff888005f6b700: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff888005f6b780: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+>ffff888005f6b800: fc fc fc fc fc fc fc fc fa fb fb fb fb fb fb fb
                                                              ^
- ffff888005f5f880: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
- ffff888005f5f900: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff888005f6b880: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff888005f6b900: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
 ==================================================================
 Disabling lock debugging due to kernel taint
 netlink: 'trigger': attribute type 16 has an invalid length.
 netlink: 'trigger': attribute type 16 has an invalid length.
 netlink: 'trigger': attribute type 16 has an invalid length.
-clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
-clocksource:                       'hpet' wd_nsec: 2714063240 wd_now: 233d18fe wd_last: 130fc40a mask: ffffffff
-clocksource:                       'tsc' cs_nsec: 2716712517 cs_now: 62d908cad cs_last: 447857457 mask: ffffffffffffffff
-clocksource:                       'tsc' is current clocksource.
-tsc: Marking TSC unstable due to clocksource watchdog
-TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
-sched_clock: Marking unstable (6086123947, 1879358546)<-(8399557459, -433673846)
 netlink: 'trigger': attribute type 16 has an invalid length.
-clocksource: Not enough CPUs to check clocksource 'tsc'.
-clocksource: Switched to clocksource hpet
 netlink: 'trigger': attribute type 16 has an invalid length.
 netlink: 'trigger': attribute type 16 has an invalid length.
 netlink: 'trigger': attribute type 16 has an invalid length.
@@ -469,16 +470,16 @@ RIP: 0010:nft_set_destroy+0x316/0x400
 Code: 03 80 3c 02 00 0f 85 fc 00 00 00 48 8b 7d 30 e8 00 93 77 ff 48 89 ef 48 83 c4 20 5b 5d 41 5c 41 5d 41 5e 41 5f e9 ba bc 6c ff <0f> 0b 48 83 c4 20 5b 5d 41 5c 41 5d 41 5e 41 5f c3 48 8b 7c 24 10
 RSP: 0018:ffff888003e7fcc8 EFLAGS: 00000202
 RAX: 0000000000000008 RBX: ffff888003e7fd58 RCX: ffffffff81108640
-RDX: 0000000000000000 RSI: ffff888005f2d400 RDI: ffff888005f2d464
-RBP: ffff888005f2d400 R08: 0000000000000000 R09: ffffffff82b2970b
+RDX: 0000000000000000 RSI: ffff888005f29400 RDI: ffff888005f29464
+RBP: ffff888005f29400 R08: 0000000000000000 R09: ffffffff82b2970b
 R10: fffffbfff05652e1 R11: 0000000000000001 R12: dead000000000122
-R13: dead000000000100 R14: ffff888005f69720 R15: dffffc0000000000
+R13: dead000000000100 R14: ffff888005f7b560 R15: dffffc0000000000
 FS:  0000000000000000(0000) GS:ffffffff82871000(0000) knlGS:0000000000000000
 CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007ffe578899d8 CR3: 0000000005f10000 CR4: 00000000000006f0
+CR2: 00007fff90fb4c08 CR3: 0000000005f12000 CR4: 00000000000006f0
 Call Trace:
  <TASK>
- ? process_one_work+0x720/0x1370
+ ? enqueue_timer+0x165/0x300
  nf_tables_trans_destroy_work+0x5bb/0x780
  ? nf_tables_destroy_set+0xa0/0xa0
  ? read_word_at_a_time+0xe/0x20
@@ -490,10 +491,10 @@ Call Trace:
  ? set_kthread_struct+0x100/0x100
  ret_from_fork+0x22/0x30
  </TASK>
----[ end trace 2f43b66f8d5be987 ]---
+---[ end trace ed5f0765399517db ]---
 === NEXUS_TRIGGER_EXIT unpatched-kasan rc=0 taint_before=0 taint_after=544 ===
 === NEXUS_DMESG_BEGIN unpatched-kasan ===
-Linux version 5.15.40-nexus-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:05:57 IST 2026
+Linux version 5.15.40-nexus-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 18:58:49 IST 2026
 Command line: console=ttyS0 nokaslr rdinit=/init panic=1
 x86/fpu: x87 FPU will use FXSAVE
 signal: max sigframe size: 1040
@@ -507,8 +508,6 @@ BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
 NX (Execute Disable) protection: active
 SMBIOS 2.8 present.
 DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
-tsc: Fast TSC calibration using PIT
-tsc: Detected 3019.314 MHz processor
 e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
 e820: remove [mem 0x000a0000-0x000fffff] usable
 last_pfn = 0x7ffe0 max_arch_pfn = 0x400000000
@@ -587,8 +586,11 @@ ACPI: Core revision 20210730
 clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
 APIC: Switch to symmetric I/O mode setup
 ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
-clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2b858a84864, max_idle_ns: 440795285637 ns
-Calibrating delay loop (skipped), value calculated using timer frequency.. 6038.62 BogoMIPS (lpj=12077256)
+tsc: Unable to calibrate against PIT
+tsc: using HPET reference calibration
+tsc: Detected 2922.501 MHz processor
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2a204af7bfe, max_idle_ns: 440795287623 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 5845.00 BogoMIPS (lpj=11690004)
 pid_max: default: 32768 minimum: 301
 Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
 Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
@@ -635,6 +637,9 @@ workingset: timestamp_bits=62 max_order=19 bucket_order=0
 9p: Installing v9fs 9p2000 file system support
 io scheduler mq-deadline registered
 io scheduler kyber registered
+tsc: Refined TSC clocksource calibration: 2933.674 MHz
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2a4985d4624, max_idle_ns: 440795281708 ns
+clocksource: Switched to clocksource tsc
 Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
 serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
 i8042: PNP: No PS/2 controller found.
@@ -647,11 +652,8 @@ Segment Routing with IPv6
 In-situ OAM (IOAM) with IPv6
 sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
 9pnet: Installing 9P2000 support
-sched_clock: Marking stable (2767204319, 1879358546)->(5080236711, -433673846)
+sched_clock: Marking stable (4134860214, 5967933)->(5428773758, -1287945611)
 Freeing unused kernel image (initmem) memory: 1276K
-tsc: Refined TSC clocksource calibration: 3001.589 MHz
-clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2b442296394, max_idle_ns: 440795353799 ns
-clocksource: Switched to clocksource tsc
 Write protecting the kernel read-only data: 24576k
 Freeing unused kernel image (text/rodata gap) memory: 2040K
 Freeing unused kernel image (rodata/data gap) memory: 1272K
@@ -666,7 +668,7 @@ input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/i
 netlink: 'trigger': attribute type 16 has an invalid length.
 ==================================================================
 BUG: KASAN: use-after-free in nf_tables_bind_set+0x69f/0x960
-Read of size 4 at addr ffff888005f5f870 by task trigger/30
+Read of size 4 at addr ffff888005f6b870 by task trigger/30
 
 CPU: 0 PID: 30 Comm: trigger Not tainted 5.15.40-nexus-kasan #1
 Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
@@ -734,7 +736,7 @@ Call Trace:
  ? __fget_light+0x56/0x520
  __sys_sendto+0x2ac/0x2f0
  ? __x64_sys_getpeername+0xb0/0xb0
- ? __rseq_handle_notify_resume+0x5c0/0x980
+ ? timekeeping_update+0x233/0x660
  ? vfs_write+0x2c9/0x7a0
  ? ksys_write+0xed/0x1c0
  ? __x64_sys_read+0xb0/0xb0
@@ -745,11 +747,11 @@ Call Trace:
  entry_SYSCALL_64_after_hwframe+0x44/0xae
 RIP: 0033:0x44d77a
 Code: d8 64 89 02 48 c7 c0 ff ff ff ff eb b9 0f 1f 00 f3 0f 1e fa 41 89 ca 64 8b 04 25 18 00 00 00 85 c0 75 15 b8 2c 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 7e c3 0f 1f 44 00 00 41 54 48 83 ec 30 44 89
-RSP: 002b:00007ffe5788b9e8 EFLAGS: 00000246 ORIG_RAX: 000000000000002c
-RAX: ffffffffffffffda RBX: 00007ffe5788ba50 RCX: 000000000044d77a
-RDX: 00000000000000a0 RSI: 00007ffe5788ba50 RDI: 0000000000000003
-RBP: 0000000000000003 R08: 00007ffe5788b9fc R09: 000000000000000c
-R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffe5788b9fc
+RSP: 002b:00007fff90fb6c18 EFLAGS: 00000246 ORIG_RAX: 000000000000002c
+RAX: ffffffffffffffda RBX: 00007fff90fb6c80 RCX: 000000000044d77a
+RDX: 00000000000000a0 RSI: 00007fff90fb6c80 RDI: 0000000000000003
+RBP: 0000000000000003 R08: 00007fff90fb6c2c R09: 000000000000000c
+R10: 0000000000000000 R11: 0000000000000246 R12: 00007fff90fb6c2c
 R13: 0000000000000000 R14: 000000000049c0d8 R15: 0000000000000001
  </TASK>
 
@@ -787,39 +789,30 @@ Freed by task 30:
  do_syscall_64+0x43/0x90
  entry_SYSCALL_64_after_hwframe+0x44/0xae
 
-The buggy address belongs to the object at ffff888005f5f840
+The buggy address belongs to the object at ffff888005f6b840
  which belongs to the cache kmalloc-64 of size 64
 The buggy address is located 48 bytes inside of
- 64-byte region [ffff888005f5f840, ffff888005f5f880)
+ 64-byte region [ffff888005f6b840, ffff888005f6b880)
 The buggy address belongs to the page:
-page:ffffea000017d7c0 refcount:1 mapcount:0 mapping:0000000000000000 index:0xffff888005f5fc40 pfn:0x5f5f
+page:ffffea000017dac0 refcount:1 mapcount:0 mapping:0000000000000000 index:0xffff888005f6bc40 pfn:0x5f6b
 flags: 0x4000000000000200(slab|zone=1)
 raw: 4000000000000200 ffff888003440a48 ffff888003440a48 ffff888003442cc0
-raw: ffff888005f5fc40 0000000000080006 00000001ffffffff 0000000000000000
+raw: ffff888005f6bc40 0000000000080006 00000001ffffffff 0000000000000000
 page dumped because: kasan: bad access detected
 
 Memory state around the buggy address:
- ffff888005f5f700: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
- ffff888005f5f780: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
->ffff888005f5f800: fc fc fc fc fc fc fc fc fa fb fb fb fb fb fb fb
+ ffff888005f6b700: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff888005f6b780: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+>ffff888005f6b800: fc fc fc fc fc fc fc fc fa fb fb fb fb fb fb fb
                                                              ^
- ffff888005f5f880: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
- ffff888005f5f900: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff888005f6b880: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff888005f6b900: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
 ==================================================================
 Disabling lock debugging due to kernel taint
 netlink: 'trigger': attribute type 16 has an invalid length.
 netlink: 'trigger': attribute type 16 has an invalid length.
 netlink: 'trigger': attribute type 16 has an invalid length.
-clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
-clocksource:                       'hpet' wd_nsec: 2714063240 wd_now: 233d18fe wd_last: 130fc40a mask: ffffffff
-clocksource:                       'tsc' cs_nsec: 2716712517 cs_now: 62d908cad cs_last: 447857457 mask: ffffffffffffffff
-clocksource:                       'tsc' is current clocksource.
-tsc: Marking TSC unstable due to clocksource watchdog
-TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
-sched_clock: Marking unstable (6086123947, 1879358546)<-(8399557459, -433673846)
 netlink: 'trigger': attribute type 16 has an invalid length.
-clocksource: Not enough CPUs to check clocksource 'tsc'.
-clocksource: Switched to clocksource hpet
 netlink: 'trigger': attribute type 16 has an invalid length.
 netlink: 'trigger': attribute type 16 has an invalid length.
 netlink: 'trigger': attribute type 16 has an invalid length.
@@ -832,16 +825,16 @@ RIP: 0010:nft_set_destroy+0x316/0x400
 Code: 03 80 3c 02 00 0f 85 fc 00 00 00 48 8b 7d 30 e8 00 93 77 ff 48 89 ef 48 83 c4 20 5b 5d 41 5c 41 5d 41 5e 41 5f e9 ba bc 6c ff <0f> 0b 48 83 c4 20 5b 5d 41 5c 41 5d 41 5e 41 5f c3 48 8b 7c 24 10
 RSP: 0018:ffff888003e7fcc8 EFLAGS: 00000202
 RAX: 0000000000000008 RBX: ffff888003e7fd58 RCX: ffffffff81108640
-RDX: 0000000000000000 RSI: ffff888005f2d400 RDI: ffff888005f2d464
-RBP: ffff888005f2d400 R08: 0000000000000000 R09: ffffffff82b2970b
+RDX: 0000000000000000 RSI: ffff888005f29400 RDI: ffff888005f29464
+RBP: ffff888005f29400 R08: 0000000000000000 R09: ffffffff82b2970b
 R10: fffffbfff05652e1 R11: 0000000000000001 R12: dead000000000122
-R13: dead000000000100 R14: ffff888005f69720 R15: dffffc0000000000
+R13: dead000000000100 R14: ffff888005f7b560 R15: dffffc0000000000
 FS:  0000000000000000(0000) GS:ffffffff82871000(0000) knlGS:0000000000000000
 CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007ffe578899d8 CR3: 0000000005f10000 CR4: 00000000000006f0
+CR2: 00007fff90fb4c08 CR3: 0000000005f12000 CR4: 00000000000006f0
 Call Trace:
  <TASK>
- ? process_one_work+0x720/0x1370
+ ? enqueue_timer+0x165/0x300
  nf_tables_trans_destroy_work+0x5bb/0x780
  ? nf_tables_destroy_set+0xa0/0xa0
  ? read_word_at_a_time+0xe/0x20
@@ -853,7 +846,16 @@ Call Trace:
  ? set_kthread_struct+0x100/0x100
  ret_from_fork+0x22/0x30
  </TASK>
----[ end trace 2f43b66f8d5be987 ]---
+---[ end trace ed5f0765399517db ]---
+clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
+clocksource:                       'hpet' wd_nsec: 8143839050 wd_now: 5fabb259 wd_last: 2f212f38 mask: ffffffff
+clocksource:                       'tsc' cs_nsec: 8135327788 cs_now: ecb02a79f cs_last: 93c76476a mask: ffffffffffffffff
+clocksource:                       'tsc' is current clocksource.
+tsc: Marking TSC unstable due to clocksource watchdog
+TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
+sched_clock: Marking unstable (14807383686, 5974784)<-(16101351151, -1287945611)
+clocksource: Not enough CPUs to check clocksource 'tsc'.
+clocksource: Switched to clocksource hpet
 === NEXUS_DMESG_END unpatched-kasan ===
 NEXUS_COMPARE_DONE unpatched-kasan rc=0 taint_after=544
 reboot: Restarting system

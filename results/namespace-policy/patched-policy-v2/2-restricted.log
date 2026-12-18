@@ -1,4 +1,4 @@
-Linux version 5.15.40-nexus-patched (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:08:59 IST 2026
+Linux version 5.15.40-nexus-patched (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 19:01:50 IST 2026
 Command line: console=ttyS0 nokaslr rdinit=/init panic=1
 x86/fpu: x87 FPU will use FXSAVE
 signal: max sigframe size: 1040
@@ -13,7 +13,7 @@ NX (Execute Disable) protection: active
 SMBIOS 2.8 present.
 DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
 tsc: Fast TSC calibration using PIT
-tsc: Detected 2997.275 MHz processor
+tsc: Detected 2921.337 MHz processor
 last_pfn = 0x1ffe0 max_arch_pfn = 0x400000000
 x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
 found SMP MP-table at [mem 0x000f5ba0-0x000f5baf]
@@ -74,8 +74,8 @@ ACPI: Core revision 20210730
 clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
 APIC: Switch to symmetric I/O mode setup
 ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
-clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2b34374031c, max_idle_ns: 440795345610 ns
-Calibrating delay loop (skipped), value calculated using timer frequency.. 5994.55 BogoMIPS (lpj=11989100)
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2a1bff5f2b9, max_idle_ns: 440795220772 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 5842.67 BogoMIPS (lpj=11685348)
 pid_max: default: 32768 minimum: 301
 Mount-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
 Mountpoint-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
@@ -134,32 +134,27 @@ Segment Routing with IPv6
 In-situ OAM (IOAM) with IPv6
 sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
 9pnet: Installing 9P2000 support
-sched_clock: Marking stable (1800561912, 2121999589)->(4630692719, -708131218)
+sched_clock: Marking stable (2179895597, 4400890653)->(8060441517, -1479655267)
 Freeing unused kernel image (initmem) memory: 936K
 Write protecting the kernel read-only data: 12288k
 Freeing unused kernel image (text/rodata gap) memory: 2040K
 Freeing unused kernel image (rodata/data gap) memory: 916K
 Run /init as init process
 ==============================================
-clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc-early' as unstable because the skew is too large:
-clocksource:                       'hpet' wd_nsec: 1229216890 wd_now: 11db7e64 wd_last: a87db8b mask: ffffffff
-clocksource:                       'tsc-early' cs_nsec: 1134252424 cs_now: 3c06d8322 cs_last: 2f5cab8c9 mask: ffffffffffffffff
-clocksource:                       'tsc-early' is current clocksource.
-tsc: Marking TSC unstable due to clocksource watchdog
-TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
-sched_clock: Marking unstable (2527981899, 2121999589)<-(5358123712, -708131218)
   NEXUS Kernel Research Environment
   Linux 5.15.40 - CVE-2022-32250
 ==============================================
 
-/bin/sh: can't access tty; job control turned offclocksource: Switched to clocksource hpet
-
-/ # [6n/bin/sh /nexus-smoke resrandom: fast init done
-tricted
+/bin/sh: can't access tty; job control turned off
+/ # [6n/bin/sh /nexus-smoke random: fast init done
+restricted
 input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
+tsc: Refined TSC clocksource calibration: 2919.332 MHz
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2a1498f6010, max_idle_ns: 440795212996 ns
+clocksource: Switched to clocksource tsc
 NEXUS_POLICY restricted 1929 0
 NEXUS_COMPAT restricted fork_uid65534=ok
-NEXUS_PROBE restricted 65534 100000 440.95 28
+NEXUS_PROBE restricted 65534 100000 272.86 28
 NEXUS_GUEST_PASS restricted
 reboot: Restarting system
 reboot: machine restart

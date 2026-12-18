@@ -1,4 +1,4 @@
-Linux version 5.15.40-nexus-patched (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:08:59 IST 2026
+Linux version 5.15.40-nexus-patched (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 19:01:50 IST 2026
 Command line: console=ttyS0 nokaslr rdinit=/init panic=1
 x86/fpu: x87 FPU will use FXSAVE
 signal: max sigframe size: 1040
@@ -74,9 +74,9 @@ APIC: Switch to symmetric I/O mode setup
 ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
 tsc: Unable to calibrate against PIT
 tsc: using HPET reference calibration
-tsc: Detected 2995.301 MHz processor
-clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2b2cee5a4c5, max_idle_ns: 440795312058 ns
-Calibrating delay loop (skipped), value calculated using timer frequency.. 5990.60 BogoMIPS (lpj=11981204)
+tsc: Detected 2908.698 MHz processor
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x29ed5ba6ab3, max_idle_ns: 440795228427 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 5817.39 BogoMIPS (lpj=11634792)
 pid_max: default: 32768 minimum: 301
 Mount-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
 Mountpoint-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
@@ -135,7 +135,7 @@ Segment Routing with IPv6
 In-situ OAM (IOAM) with IPv6
 sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
 9pnet: Installing 9P2000 support
-sched_clock: Marking stable (968602309, -29198182)->(1478780787, -539376660)
+sched_clock: Marking stable (2340296918, 44717008)->(3936125082, -1551111156)
 Freeing unused kernel image (initmem) memory: 936K
 Write protecting the kernel read-only data: 12288k
 Freeing unused kernel image (text/rodata gap) memory: 2040K
@@ -147,34 +147,25 @@ Run /init as init process
 ==============================================
 
 /bin/sh: can't access tty; job control turned off
-/ # [6n/bin/sh /nexus-bench-gurandom: fast init done
-est 500 20 patched
+/ # [6n/bin/sh /nexus-bencrandom: fast init done
+h-guest 500 20 patched
 === NEXUS_BENCH_GUEST_START variant=patched rounds=500 warmup=20 ===
-5.15.40-nexus-patched
+NEXUS_BENCH_UNAME 5.15.40-nexus-patched
 input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
-tsc: Refined TSC clocksource calibration: 2997.207 MHz
-clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2b33f6ff4e6, max_idle_ns: 440795340824 ns
+tsc: Refined TSC clocksource calibration: 2912.949 MHz
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x29fd0b43c63, max_idle_ns: 440795248608 ns
 clocksource: Switched to clocksource tsc
-clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
-clocksource:                       'hpet' wd_nsec: 511669310 wd_now: 13bfb78a wd_last: 10b2f8b7 mask: ffffffff
-clocksource:                       'tsc' cs_nsec: 507469304 cs_now: 3504450c1 cs_last: 2f59bd7b8 mask: ffffffffffffffff
-clocksource:                       'tsc' is current clocksource.
-tsc: Marking TSC unstable due to clocksource watchdog
-TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
-sched_clock: Marking unstable (2753521381, -29190078)<-(3263676135, -539376660)
-clocksource: Not enough CPUs to check clocksource 'tsc'.
-clocksource: Switched to clocksource hpet
 === NEXUS Netfilter Table Create/Delete Benchmark ===
 [*] Requested cycles: 500 (1000 ops), warmup cycles: 20
 
 --- Results (Table Create/Delete Only) ---
 Requested cycles:              500 (1000 ops)
 Completed cycles:              500 (1000 ops)
-Total elapsed time:            0.013014 seconds
-Mean cycle latency (new+del):  26.03 us
-Mean op latency (per batch):   13.01 us
-Throughput:                    76841.68 ops/sec
-NEXUS_BENCH_PASS netfilter_table_create_delete 500 500 1000 1000 0.013014 26.03 13.01 76841.68
+Total elapsed time:            0.028175 seconds
+Mean cycle latency (new+del):  56.35 us
+Mean op latency (per batch):   28.17 us
+Throughput:                    35492.88 ops/sec
+NEXUS_BENCH_PASS netfilter_table_create_delete 500 500 1000 1000 0.028175 56.35 28.17 35492.88
 === NEXUS_BENCH_GUEST_END variant=patched rc=0 ===
 reboot: Restarting system
 reboot: machine restart

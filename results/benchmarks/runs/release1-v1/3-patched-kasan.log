@@ -1,4 +1,4 @@
-Linux version 5.15.40-nexus-patched-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:11:00 IST 2026
+Linux version 5.15.40-nexus-patched-kasan (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 19:03:37 IST 2026
 Command line: console=ttyS0 nokaslr rdinit=/init panic=1
 x86/fpu: x87 FPU will use FXSAVE
 signal: max sigframe size: 1040
@@ -13,7 +13,7 @@ NX (Execute Disable) protection: active
 SMBIOS 2.8 present.
 DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
 tsc: Fast TSC calibration using PIT
-tsc: Detected 3020.382 MHz processor
+tsc: Detected 2912.532 MHz processor
 last_pfn = 0x7ffe0 max_arch_pfn = 0x400000000
 x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
 found SMP MP-table at [mem 0x000f5ba0-0x000f5baf]
@@ -88,8 +88,8 @@ ACPI: Core revision 20210730
 clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
 APIC: Switch to symmetric I/O mode setup
 ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
-clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2b897b71f04, max_idle_ns: 440795261568 ns
-Calibrating delay loop (skipped), value calculated using timer frequency.. 6040.76 BogoMIPS (lpj=12081528)
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x29fb81e9122, max_idle_ns: 440795347750 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 5825.06 BogoMIPS (lpj=11650128)
 pid_max: default: 32768 minimum: 301
 Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
 Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
@@ -101,8 +101,6 @@ Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitizatio
 Spectre V2 : Mitigation: Retpolines
 Spectre V2 : Spectre v2 / SpectreRSB mitigation: Filling RSB on context switch
 Performance Events: PMU not available due to virtualization, using software events only.
-APIC calibration not consistent with PM-Timer: 101ms instead of 100ms
-APIC delta adjusted to PM-Timer: 6249995 (6335621)
 devtmpfs: initialized
 clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
 futex hash table entries: 256 (order: 0, 6144 bytes, linear)
@@ -138,6 +136,9 @@ workingset: timestamp_bits=62 max_order=19 bucket_order=0
 9p: Installing v9fs 9p2000 file system support
 io scheduler mq-deadline registered
 io scheduler kyber registered
+tsc: Refined TSC clocksource calibration: 2913.899 MHz
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2a008cff995, max_idle_ns: 440795313720 ns
+clocksource: Switched to clocksource tsc
 Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
 serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
 i8042: PNP: No PS/2 controller found.
@@ -150,45 +151,34 @@ Segment Routing with IPv6
 In-situ OAM (IOAM) with IPv6
 sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
 9pnet: Installing 9P2000 support
-sched_clock: Marking stable (2611384968, 2042139320)->(5120177542, -466653254)
+sched_clock: Marking stable (6207893328, 5109180233)->(12731842076, -1414768515)
 Freeing unused kernel image (initmem) memory: 1276K
 Write protecting the kernel read-only data: 24576k
 Freeing unused kernel image (text/rodata gap) memory: 2040K
 Freeing unused kernel image (rodata/data gap) memory: 1264K
 Run /init as init process
-clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2b897b71f04, max_idle_ns: 440795261568 ns
-clocksource: Switched to clocksource tsc
 ==============================================
   NEXUS Kernel Research Environment
   Linux 5.15.40 - CVE-2022-32250
 ==============================================
 
 /bin/sh: can't access tty; job control turned off
-/ # [6n/bin/sh /nexus-bench-random: fast init done
-guest 500 20 patched-kasan
+/ # [6n/bin/sh random: fast init done
+/nexus-bench-guest 500 20 patchedinput: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
+-kasan
 === NEXUS_BENCH_GUEST_START variant=patched-kasan rounds=500 warmup=20 ===
-5.15.40-nexus-patched-kasan
-input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
-clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
-clocksource:                       'hpet' wd_nsec: 604022730 wd_now: 16134e4c wd_last: 1279a3eb mask: ffffffff
-clocksource:                       'tsc' cs_nsec: 595296856 cs_now: 487ba946b cs_last: 41c8ee99d mask: ffffffffffffffff
-clocksource:                       'tsc' is current clocksource.
-tsc: Marking TSC unstable due to clocksource watchdog
-TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
-sched_clock: Marking unstable (3634428898, 2042139320)<-(6143227552, -466653254)
-clocksource: Not enough CPUs to check clocksource 'tsc'.
-clocksource: Switched to clocksource hpet
+NEXUS_BENCH_UNAME 5.15.40-nexus-patched-kasan
 === NEXUS Netfilter Table Create/Delete Benchmark ===
 [*] Requested cycles: 500 (1000 ops), warmup cycles: 20
 
 --- Results (Table Create/Delete Only) ---
 Requested cycles:              500 (1000 ops)
 Completed cycles:              500 (1000 ops)
-Total elapsed time:            0.344549 seconds
-Mean cycle latency (new+del):  689.10 us
-Mean op latency (per batch):   344.55 us
-Throughput:                    2902.34 ops/sec
-NEXUS_BENCH_PASS netfilter_table_create_delete 500 500 1000 1000 0.344549 689.10 344.55 2902.34
+Total elapsed time:            0.556829 seconds
+Mean cycle latency (new+del):  1113.66 us
+Mean op latency (per batch):   556.83 us
+Throughput:                    1795.88 ops/sec
+NEXUS_BENCH_PASS netfilter_table_create_delete 500 500 1000 1000 0.556829 1113.66 556.83 1795.88
 === NEXUS_BENCH_GUEST_END variant=patched-kasan rc=0 ===
 reboot: Restarting system
 reboot: machine restart

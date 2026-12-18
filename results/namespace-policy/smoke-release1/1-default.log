@@ -1,4 +1,4 @@
-Linux version 5.15.40-nexus-patched (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:08:59 IST 2026
+Linux version 5.15.40-nexus-patched (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 19:01:50 IST 2026
 Command line: console=ttyS0 nokaslr rdinit=/init panic=1
 x86/fpu: x87 FPU will use FXSAVE
 signal: max sigframe size: 1040
@@ -74,9 +74,9 @@ APIC: Switch to symmetric I/O mode setup
 ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
 tsc: Unable to calibrate against PIT
 tsc: using HPET reference calibration
-tsc: Detected 3021.828 MHz processor
-clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2b8ed1b5cc5, max_idle_ns: 440795361251 ns
-Calibrating delay loop (skipped), value calculated using timer frequency.. 6043.65 BogoMIPS (lpj=12087312)
+tsc: Detected 2917.070 MHz processor
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2a0c4062597, max_idle_ns: 440795237813 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 5834.14 BogoMIPS (lpj=11668280)
 pid_max: default: 32768 minimum: 301
 Mount-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
 Mountpoint-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
@@ -135,7 +135,7 @@ Segment Routing with IPv6
 In-situ OAM (IOAM) with IPv6
 sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
 9pnet: Installing 9P2000 support
-sched_clock: Marking stable (1257902128, -7358579)->(2037858208, -787314659)
+sched_clock: Marking stable (2142434872, 26270593)->(3645726864, -1477021399)
 Freeing unused kernel image (initmem) memory: 936K
 Write protecting the kernel read-only data: 12288k
 Freeing unused kernel image (text/rodata gap) memory: 2040K
@@ -147,24 +147,15 @@ Run /init as init process
 ==============================================
 
 /bin/sh: can't access tty; job control turned off
-/ # [6n/bin/sh /nexus-smoke defaurandom: fast init done
-lt
+/ # [6n/bin/sh /nexus-smokrandom: fast init done
+e default
 input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
-tsc: Refined TSC clocksource calibration: 3016.782 MHz
-clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2b7c32f6190, max_idle_ns: 440795274335 ns
+tsc: Refined TSC clocksource calibration: 2919.308 MHz
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2a14827b108, max_idle_ns: 440795239393 ns
 clocksource: Switched to clocksource tsc
-clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
-clocksource:                       'hpet' wd_nsec: 512050100 wd_now: 1794ebd2 wd_last: 14879840 mask: ffffffff
-clocksource:                       'tsc' cs_nsec: 511479294 cs_now: 4a026ef54 cs_last: 4442e4aff mask: ffffffffffffffff
-clocksource:                       'tsc' is current clocksource.
-tsc: Marking TSC unstable due to clocksource watchdog
-TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
-sched_clock: Marking unstable (3043403921, -7355456)<-(3823448217, -787314659)
-clocksource: Not enough CPUs to check clocksource 'tsc'.
-clocksource: Switched to clocksource hpet
 NEXUS_POLICY default 1929 1929
 NEXUS_COMPAT default fork_uid65534=ok
-NEXUS_PROBE default 65534 100000 238.92 0
+NEXUS_PROBE default 65534 100000 369.13 0
 NEXUS_GUEST_PASS default
 reboot: Restarting system
 reboot: machine restart

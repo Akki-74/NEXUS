@@ -1,4 +1,4 @@
-Linux version 5.15.40-nexus-baseline (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:04:13 IST 2026
+Linux version 5.15.40-nexus-baseline (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 18:56:45 IST 2026
 Command line: console=ttyS0 nokaslr rdinit=/init panic=1
 x86/fpu: x87 FPU will use FXSAVE
 signal: max sigframe size: 1040
@@ -12,8 +12,6 @@ BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
 NX (Execute Disable) protection: active
 SMBIOS 2.8 present.
 DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
-tsc: Fast TSC calibration using PIT
-tsc: Detected 3005.121 MHz processor
 last_pfn = 0x1ffe0 max_arch_pfn = 0x400000000
 x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
 found SMP MP-table at [mem 0x000f5ba0-0x000f5baf]
@@ -74,8 +72,11 @@ ACPI: Core revision 20210730
 clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
 APIC: Switch to symmetric I/O mode setup
 ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
-clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2b512b1be0f, max_idle_ns: 440795242087 ns
-Calibrating delay loop (skipped), value calculated using timer frequency.. 6010.24 BogoMIPS (lpj=12020484)
+tsc: Unable to calibrate against PIT
+tsc: using HPET reference calibration
+tsc: Detected 2908.842 MHz processor
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x29ede4226fa, max_idle_ns: 440795311979 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 5817.68 BogoMIPS (lpj=11635368)
 pid_max: default: 32768 minimum: 301
 Mount-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
 Mountpoint-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
@@ -134,7 +135,7 @@ Segment Routing with IPv6
 In-situ OAM (IOAM) with IPv6
 sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
 9pnet: Installing 9P2000 support
-sched_clock: Marking stable (1194955498, 1226950076)->(2765287012, -343381438)
+sched_clock: Marking stable (1881724870, 22850359)->(3274072236, -1369497007)
 Freeing unused kernel image (initmem) memory: 936K
 Write protecting the kernel read-only data: 12288k
 Freeing unused kernel image (text/rodata gap) memory: 2040K
@@ -146,13 +147,13 @@ Run /init as init process
 ==============================================
 
 /bin/sh: can't access tty; job control turned off
-/ # [6n/bin/sh /nexus-bench-guesrandom: fast init done
-t 500 20 baseline
+/ # [6n/bin/sh /nexus-benrandom: fast init done
+ch-guest 500 20 baseline
 === NEXUS_BENCH_GUEST_START variant=baseline rounds=500 warmup=20 ===
-5.15.40-nexus-baseline
+NEXUS_BENCH_UNAME 5.15.40-nexus-baseline
 input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
-tsc: Refined TSC clocksource calibration: 3010.348 MHz
-clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2b64745a828, max_idle_ns: 440795205328 ns
+tsc: Refined TSC clocksource calibration: 2912.757 MHz
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x29fc567f459, max_idle_ns: 440795355508 ns
 clocksource: Switched to clocksource tsc
 === NEXUS Netfilter Table Create/Delete Benchmark ===
 [*] Requested cycles: 500 (1000 ops), warmup cycles: 20
@@ -160,11 +161,11 @@ clocksource: Switched to clocksource tsc
 --- Results (Table Create/Delete Only) ---
 Requested cycles:              500 (1000 ops)
 Completed cycles:              500 (1000 ops)
-Total elapsed time:            0.019222 seconds
-Mean cycle latency (new+del):  38.44 us
-Mean op latency (per batch):   19.22 us
-Throughput:                    52025.07 ops/sec
-NEXUS_BENCH_PASS netfilter_table_create_delete 500 500 1000 1000 0.019222 38.44 19.22 52025.07
+Total elapsed time:            0.028915 seconds
+Mean cycle latency (new+del):  57.83 us
+Mean op latency (per batch):   28.91 us
+Throughput:                    34584.57 ops/sec
+NEXUS_BENCH_PASS netfilter_table_create_delete 500 500 1000 1000 0.028915 57.83 28.91 34584.57
 === NEXUS_BENCH_GUEST_END variant=baseline rc=0 ===
 reboot: Restarting system
 reboot: machine restart

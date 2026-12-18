@@ -1,4 +1,4 @@
-Linux version 5.15.40-nexus-patched (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 04:08:59 IST 2026
+Linux version 5.15.40-nexus-patched (akki@LOTUS) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 Thu Dec 17 19:01:50 IST 2026
 Command line: console=ttyS0 nokaslr rdinit=/init panic=1
 x86/fpu: x87 FPU will use FXSAVE
 signal: max sigframe size: 1040
@@ -13,7 +13,7 @@ NX (Execute Disable) protection: active
 SMBIOS 2.8 present.
 DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
 tsc: Fast TSC calibration using PIT
-tsc: Detected 2984.828 MHz processor
+tsc: Detected 2913.221 MHz processor
 last_pfn = 0x1ffe0 max_arch_pfn = 0x400000000
 x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
 found SMP MP-table at [mem 0x000f5ba0-0x000f5baf]
@@ -74,8 +74,8 @@ ACPI: Core revision 20210730
 clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
 APIC: Switch to symmetric I/O mode setup
 ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
-clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2b0648df52a, max_idle_ns: 440795284683 ns
-Calibrating delay loop (skipped), value calculated using timer frequency.. 5969.65 BogoMIPS (lpj=11939312)
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x29fe0c40fb6, max_idle_ns: 440795220720 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 5826.44 BogoMIPS (lpj=11652884)
 pid_max: default: 32768 minimum: 301
 Mount-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
 Mountpoint-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
@@ -134,7 +134,7 @@ Segment Routing with IPv6
 In-situ OAM (IOAM) with IPv6
 sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
 9pnet: Installing 9P2000 support
-sched_clock: Marking stable (1182127266, 1634029708)->(3193749338, -377592364)
+sched_clock: Marking stable (2396093511, 4138005098)->(7833722227, -1299623618)
 Freeing unused kernel image (initmem) memory: 936K
 Write protecting the kernel read-only data: 12288k
 Freeing unused kernel image (text/rodata gap) memory: 2040K
@@ -146,34 +146,25 @@ Run /init as init process
 ==============================================
 
 /bin/sh: can't access tty; job control turned off
-/ # [6n/bin/sh /nexus-bench-guesrandom: fast init done
-t 500 20 patched
+/ # [6n/bin/sh /nexus-bench-random: fast init done
+guest 500 20 patched
 === NEXUS_BENCH_GUEST_START variant=patched rounds=500 warmup=20 ===
-5.15.40-nexus-patched
+NEXUS_BENCH_UNAME 5.15.40-nexus-patched
 input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
-tsc: Refined TSC clocksource calibration: 2985.624 MHz
-clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2b093916506, max_idle_ns: 440795302174 ns
+tsc: Refined TSC clocksource calibration: 2913.082 MHz
+clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x29fd88f48b8, max_idle_ns: 440795259457 ns
 clocksource: Switched to clocksource tsc
-clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
-clocksource:                       'hpet' wd_nsec: 480074210 wd_now: 13125e90 wd_last: 1035d593 mask: ffffffff
-clocksource:                       'tsc' cs_nsec: 481657213 cs_now: 3826a338c cs_last: 32cb356f5 mask: ffffffffffffffff
-clocksource:                       'tsc' is current clocksource.
-tsc: Marking TSC unstable due to clocksource watchdog
-TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
-sched_clock: Marking unstable (2932406113, 1634034417)<-(4944022158, -377592364)
-clocksource: Not enough CPUs to check clocksource 'tsc'.
-clocksource: Switched to clocksource hpet
 === NEXUS Netfilter Table Create/Delete Benchmark ===
 [*] Requested cycles: 500 (1000 ops), warmup cycles: 20
 
 --- Results (Table Create/Delete Only) ---
 Requested cycles:              500 (1000 ops)
 Completed cycles:              500 (1000 ops)
-Total elapsed time:            0.014613 seconds
-Mean cycle latency (new+del):  29.23 us
-Mean op latency (per batch):   14.61 us
-Throughput:                    68430.72 ops/sec
-NEXUS_BENCH_PASS netfilter_table_create_delete 500 500 1000 1000 0.014613 29.23 14.61 68430.72
+Total elapsed time:            0.032443 seconds
+Mean cycle latency (new+del):  64.89 us
+Mean op latency (per batch):   32.44 us
+Throughput:                    30822.96 ops/sec
+NEXUS_BENCH_PASS netfilter_table_create_delete 500 500 1000 1000 0.032443 64.89 32.44 30822.96
 === NEXUS_BENCH_GUEST_END variant=patched rc=0 ===
 reboot: Restarting system
 reboot: machine restart

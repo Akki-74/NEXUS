@@ -28,7 +28,8 @@ done
 
 [[ $pairs =~ ^[1-9][0-9]*$ ]] || { echo "Invalid pair count" >&2; exit 2; }
 [[ -r "$kernel" && -r "$initrd" ]] || { echo "Missing kernel or guest initramfs" >&2; exit 1; }
-nexus_require_tools gcc qemu-system-x86_64 cpio gzip timeout sha256sum awk grep tr
+nexus_require_tools gcc qemu-system-x86_64 cpio gzip timeout sha256sum awk grep tr wc
+nexus_verify_kernel_provenance "$repo_root" "$kernel" >/dev/null
 
 if [[ "$kernel" == *kasan* ]]; then
     mem="2G"

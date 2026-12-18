@@ -1,5 +1,5 @@
 #!/bin/bash
-# NEXUS Isolated Kernel Variant Builder
+# NEXUS Isolated Kernel Variant Builde
 # Builds a clean, isolated Linux v5.15.40 kernel image and records build
 # provenance (source commit, patch hash, effective .config, image sha256, toolchain).
 #
@@ -10,11 +10,13 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 KERNEL_VERSION="v5.15.40"
+PINNED_SOURCE_COMMIT="ae766496dbd448eea2af4b3be8e2b2172ce38a79"
 KERNEL_REPO="git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git"
 KERNEL_SRC="${SCRIPT_DIR}/linux-5.15.40"
 PATCH_FILE="${REPO_ROOT}/patches/0002-linux-5.15-netfilter-fix.patch"
 MANIFEST_DIR="${SCRIPT_DIR}/manifests"
 JOBS="${NEXUS_BUILD_JOBS:-$(nproc)}"
+SRC_COMMIT=""
 
 usage() {
     echo "Usage: $0 <baseline|kasan|patched|patched-kasan|all>" >&2
@@ -32,6 +34,14 @@ ensure_prereqs() {
     if [ ! -d "${KERNEL_SRC}/.git" ]; then
         echo "[+] Cloning Linux kernel ${KERNEL_VERSION} into ${KERNEL_SRC}..."
         git clone --depth=1 --branch "${KERNEL_VERSION}" "${KERNEL_REPO}" "${KERNEL_SRC}"
+    fi
+    SRC_COMMIT="$(git -C "${KERNEL_SRC}" rev-parse --verify "${KERNEL_VERSION}^{commit}")" || {
+        echo "[-] Failed to resolve ${KERNEL_VERSION}^{commit} in ${KERNEL_SRC}" >&2
+        exit 1
+    }
+    if [ "${SRC_COMMIT}" != "${PINNED_SOURCE_COMMIT}" ]; then
+        echo "[-] Resolved ${KERNEL_VERSION}^{commit}=${SRC_COMMIT}, expected ${PINNED_SOURCE_COMMIT}" >&2
+        exit 1
     fi
 }
 
@@ -76,8 +86,8 @@ build_one() {
     out="${work}/out"
     mkdir -p "$src" "$out" "${MANIFEST_DIR}"
 
-    echo "[*] Exporting clean ${KERNEL_VERSION} snapshot for '${variant}'..."
-    git -C "${KERNEL_SRC}" archive HEAD | tar -x -C "$src"
+    echo "[*] Exporting clean ${KERNEL_VERSION} (${SRC_COMMIT}) snapshot for '${variant}'..."
+    git -C "${KERNEL_SRC}" archive "${SRC_COMMIT}" | tar -x -C "$src"
     # Prevent scripts/setlocalversion from marking exported builds -dirty or +.
     : > "${src}/.scmversion"
 
@@ -137,9 +147,8 @@ build_one() {
     mv -f "$img_tmp" "$dest_img"
     cp "${out}/.config" "$dest_cfg"
 
-    local build_ts src_commit img_bytes img_sha cfg_sha krel
+    local build_ts img_bytes img_sha cfg_sha krel
     build_ts="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-    src_commit="$(git -C "${KERNEL_SRC}" rev-parse HEAD)"
     img_bytes="$(wc -c < "$dest_img" | tr -d ' ')"
     img_sha="$(sha256sum "$dest_img" | awk '{print $1}')"
     cfg_sha="$(sha256sum "$dest_cfg" | awk '{print $1}')"
@@ -149,8 +158,8 @@ build_one() {
 variant=${variant}
 build_timestamp_utc=${build_ts}
 source_tag=${KERNEL_VERSION}
-source_commit=${src_commit}
-source_export=git-archive-HEAD
+source_commit=${SRC_COMMIT}
+source_export=git-archive-pinned-commit
 kernel_release=${krel}
 kasan_enabled=${use_kasan}
 patch_applied=${use_patch}
